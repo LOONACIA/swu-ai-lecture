@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 4. 발표 및 Q&amp;A · 바이브 코딩 특강</title>
+<title>Chapter 4. 발표 및 마무리 · 바이브 코딩 특강</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/deck.css">
@@ -16,8 +16,8 @@
 
   <header class="page-head">
     <span class="eyebrow">Chapter 4</span>
-    <h1>발표 및 Q&amp;A</h1>
-    <p class="sub">내가 만든 앱을 한 사람씩 소개하고, 오늘 배운 것을 정리합니다.</p>
+    <h1>발표 및 마무리</h1>
+    <p class="sub">내가 만든 앱을 한 사람씩 소개하고, 오늘 배운 것과 AI와 일하는 사고방식의 전환을 정리합니다.</p>
     <div class="meta"><span>슬라이드 <b data-slide-count></b>장</span><span>약 <b>1시간</b></span><span>발표 + 정리</span></div>
     <div class="actions"><a class="btn" href="#1">▶ 슬라이드 시작</a></div>
   </header>
@@ -36,9 +36,9 @@
 <!-- ===== 슬라이드 ===== -->
 <div class="deck" data-title="Chapter 4">
 
-  <section class="slide cover" data-title="발표 및 Q&amp;A">
+  <section class="slide cover" data-title="발표 및 마무리">
     <div class="kicker">Chapter 4</div>
-    <h1>발표 및 Q&amp;A</h1>
+    <h1>발표 및 마무리</h1>
   </section>
 
   <section class="slide">
@@ -103,6 +103,153 @@
         </div>
       </div>
       <div class="callout">도구가 바뀌어도 그대로인 것: <b>구체적인 프롬프트 · 검증 · 컨텍스트 관리</b></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>사고방식의 전환</h2>
+    <p class="lead">AI와 함께 일하며 바뀌는 세 가지</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card accent">
+          <span class="tag accent">전환 1</span>
+          <h3><i class="ico refresh-cw"></i>판단하는 루프</h3>
+          <p class="from">결과가 나오면 그대로 수락</p>
+          <p class="to">수집 · 실행은 AI<br>판단은 내가</p>
+        </div>
+        <div class="card accent">
+          <span class="tag accent">전환 2</span>
+          <h3><i class="ico wrench"></i>살아있는 하네스</h3>
+          <p class="from">한 번 써 두는 설정 파일</p>
+          <p class="to">실수마다 고쳐 가는<br>작업 환경</p>
+        </div>
+        <div class="card accent">
+          <span class="tag accent">전환 3</span>
+          <h3><i class="ico user-check"></i>개발자의 역할</h3>
+          <p class="from">코드를 작성하는 사람</p>
+          <p class="to">구조를 설계하는<br>사람</p>
+        </div>
+      </div>
+      <div class="callout">같은 Claude로 만든 앱들이 서로 달랐던 이유: <b>각자 내린 판단과 설계</b></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>판단하는 루프</h2>
+    <p class="lead">정보 수집과 실행은 AI에게, 판단은 사람에게</p>
+    <div class="body wide">
+      <div class="flow four">
+        <div class="card">
+          <span class="tag">AI</span>
+          <h3>수집</h3>
+          <p>파일 읽기 · 검색<br>원인 조사</p>
+          <p class="ex">서브에이전트 · MCP</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card accent">
+          <span class="tag accent">나</span>
+          <h3>판단</h3>
+          <p>무엇을 할지<br>어느 방법으로</p>
+          <p class="ex">계획 먼저 보기</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card">
+          <span class="tag">AI</span>
+          <h3>실행</h3>
+          <p>코드 수정<br>명령 실행</p>
+          <p class="ex">권한 창에서 한 번 더</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card accent">
+          <span class="tag accent">나</span>
+          <h3>판단</h3>
+          <p>결과가 맞는지<br>다음은 무엇인지</p>
+          <p class="ex">직접 눌러 보기</p>
+        </div>
+        <div class="loop all"><span>작업이 끝날 때까지 반복</span></div>
+      </div>
+      <div class="callout key full"><b>수집과 실행은 맡기고, 판단은 넘기지 않는다</b></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>살아있는 하네스</h2>
+    <p class="lead">한 번 써 두고 끝나지 않는, 계속 고쳐 가는 작업 환경</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card">
+          <h3><i class="ico circle-plus"></i>더하기</h3>
+          <p>어긋날 때마다 한 줄<br>반복되는 절차는 스킬로</p>
+          <p class="ex end">“실수할 때마다, 다시는 하지 않도록”</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico file-pen"></i>다듬기</h3>
+          <p>안 지켜지면 더 구체적으로<br>꼭 지킬 것은 Hook으로</p>
+          <p class="ex end">막연한 당부 → 확인할 수 있는 문장</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico circle-minus"></i>덜어내기</h3>
+          <p>없는 파일 · 낡은 규칙<br>서로 어긋나는 지침</p>
+          <p class="ex end">모든 줄이 매번 주의를 씀</p>
+        </div>
+      </div>
+      <div class="callout key full"><b>하네스는 프로젝트와 함께 자란다</b><span>코드 · 모델 · 함께 일하는 사람이 바뀌면 기준도 다시 점검</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>달라진 개발자의 역할</h2>
+    <p class="lead">코드를 작성하는 사람에서 구조를 설계하는 사람으로</p>
+    <div class="body wide">
+      <div class="flow two">
+        <div class="card">
+          <h3><i class="ico code-xml"></i>코드를 작성하는 사람</h3>
+          <ul class="marks dot">
+            <li>기능을 한 줄씩 직접 구현</li>
+            <li>손이 빠른 게 곧 실력</li>
+            <li>작업량은 내 시간만큼</li>
+          </ul>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card accent">
+          <h3><i class="ico layers"></i>구조를 설계하는 사람</h3>
+          <ul class="marks dot">
+            <li>무엇을 어디에 둘지 정하기</li>
+            <li>확인할 수 있는 구조 만들기</li>
+            <li>AI가 일할 환경 설계하기</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout key full"><b>구조는 내가 정하고, 그 안을 채우는 건 AI</b></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>계속 만들어 보기</h2>
+    <p class="lead"><code>claude</code> 한 줄이면 언제든 다시 시작</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card accent">
+          <span class="tag accent">이어서</span>
+          <h3><i class="ico app-window"></i>오늘 만든 앱</h3>
+          <p>미뤄 둔 기능부터<br>하나씩 더하기</p>
+          <p class="ex end">‘나중에 할 것’이 다음 프롬프트</p>
+        </div>
+        <div class="card accent">
+          <span class="tag accent">새로</span>
+          <h3><i class="ico zap"></i>내 불편함</h3>
+          <p>매일 반복하는 귀찮은 일<br>나만 쓰는 도구로</p>
+          <p class="ex end">“과제 마감을 모아 보는 앱 만들어줘”</p>
+        </div>
+        <div class="card accent">
+          <span class="tag accent">맛보기</span>
+          <h3><i class="ico lightbulb"></i>궁금했던 기술</h3>
+          <p>처음 보는 라이브러리 · API<br>동작하는 예제로</p>
+          <p class="ex end">“이 라이브러리로 작은 예제부터”</p>
+        </div>
+      </div>
+      <div class="callout key full"><b>판단하는 눈은 만들어 본 만큼 자란다</b></div>
+      <p class="note-line">과제에 쓰기 전에는 그 수업의 AI 사용 규정부터 확인</p>
     </div>
   </section>
 

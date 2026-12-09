@@ -333,6 +333,8 @@ body.presenting .deck {
   grid-column: 5 / 8; position: relative; height: 22px; margin: 0 22% 0;
   border: 2px solid var(--accent-line); border-top: none; border-radius: 0 0 14px 14px;
 }
+/* 카드 4장 전체를 감싸는 반복 표시 */
+.flow .loop.all { grid-column: 1 / 8; margin: 0 11% 30px; }
 .flow .loop span {
   position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%);
   white-space: nowrap; font-size: 17px; font-weight: 700; color: var(--accent);
@@ -361,6 +363,10 @@ body.presenting .deck {
 .card .add::before { content: "+ "; color: var(--accent); font-weight: 700; }
 /* 카드 제목 아래 만든 곳 · 종류 한 줄 */
 .card .vendor { margin: -6px 0 12px; font-size: 17px; color: var(--text-3); }
+/* 전환 카드: 이전(흐리게) ↓ 이후(굵게) */
+.card .from { font-size: 20px; color: var(--text-3); }
+.card .from::after { content: "↓"; display: block; margin: 6px 0 -4px; font-size: 22px; font-weight: 700; color: var(--accent); }
+.card .to { font-size: 25px; font-weight: 800; line-height: 1.4; color: var(--text); }
 /* 카드 4장 한 줄: Hook 시점 */
 .cols.c4 { --n: 4; gap: 16px; }
 .card.ev { padding: 16px 20px; }
