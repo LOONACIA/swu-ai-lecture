@@ -1,7 +1,7 @@
 // 학생: 이름 · 수업 코드를 적고 앱 폴더를 올린다
 import {
-  AppError, GitHub, loadConfig, decryptToken, normalizeCode, normalizeName, savedCode, saveCode,
-  findApp, uploadApp, cacheLocalRun, ensureWorker, formatBytes, formatTime, h, fill,
+  AppError, GitHub, KEEP_PREFIX, loadConfig, decryptToken, normalizeCode, normalizeName, savedCode, saveCode,
+  peekApp, uploadApp, cacheLocalRun, ensureWorker, formatBytes, formatTime, h, fill,
 } from './core.js';
 
 const MAX_FILES = 300;
@@ -264,6 +264,30 @@ async function tokenFor(code) {
   return token;
 }
 
+/* ---------- 같은 이름 ---------- */
+// 이름이 같으면 같은 자리에 올라가서 덮어쓴다. 이 브라우저에서 올린 커밋을 기억해 두고,
+// 지금 그 자리에 있는 게 내 것이 아니면(동명이인일 수 있음) 덮어쓰기 전에 물어본다.
+
+const MINE_KEY = KEEP_PREFIX + 'mine';
+
+function mine() {
+  try {
+    const list = JSON.parse(localStorage.getItem(MINE_KEY));
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+const isMine = (sha) => mine().includes(sha);
+
+function rememberMine(sha) {
+  try { localStorage.setItem(MINE_KEY, JSON.stringify([...mine().filter((s) => s !== sha), sha].slice(-50))); } catch { /* 못 적으면 다음에 한 번 더 물어볼 뿐 */ }
+}
+
+const whatOf = (item) => (item?.title ? `‘${item.title}’` : '앱');
+const whenOf = (item) => (item?.at ? `${formatTime(item.at)}에 ` : '');
+
 async function checkExisting() {
   const name = normalizeName(els.name.value);
   if (!name || !normalizeCode(els.code.value)) return;
@@ -275,19 +299,29 @@ async function checkExisting() {
     return;
   }
   try {
-    const item = await findApp(new GitHub(cfg, token), name);
+    const slot = await peekApp(new GitHub(cfg, token), name);
     if (normalizeName(els.name.value) !== name) return; // 그사이 이름을 바꿨으면 무시
-    showExisting(item);
-  } catch { /* 확인은 못 해도 올리기에는 지장 없음 */ }
+    showExisting(slot, name);
+  } catch { /* 확인은 못 해도 올리기에는 지장 없음 (올릴 때 다시 확인함) */ }
 }
 
-function showExisting(item) {
-  if (!item) { els.existing.hidden = true; return; }
-  const what = item.title ? `‘${item.title}’` : '앱';
-  els.existing.textContent =
-    `‘${item.name}’ 이름으로 ${formatTime(item.at)}에 올린 ${what}이 있어요. 다시 올리면 새 것으로 바뀌어요. ` +
-    '내가 올린 게 아니라면 이름 뒤에 숫자를 붙여 주세요.';
+function showExisting({ sha, item }, name) {
+  if (!sha) { els.existing.hidden = true; return; }
+  const own = isMine(sha);
+  els.existing.classList.toggle('warn', !own);
+  els.existing.textContent = own
+    ? `${whenOf(item)}올린 내 ${whatOf(item)}이 있어요. 다시 올리면 새 것으로 바뀌어요.`
+    : `‘${name}’ 이름으로 ${whenOf(item)}올린 ${whatOf(item)}이 이미 있어요. ` +
+      '다른 사람이 올린 거라면 이름 뒤에 학번 끝 두 자리를 붙여 주세요 (예: 홍길동23).';
   els.existing.hidden = false;
+}
+
+function confirmOverwrite({ item }, name) {
+  return window.confirm(
+    `‘${name}’ 이름으로 ${whenOf(item)}올린 ${whatOf(item)}이 이미 있어요.\n\n` +
+    '내가 올린 게 맞으면 [확인]을 눌러 새 것으로 바꾸세요.\n' +
+    '다른 사람이 올린 거라면 [취소]를 누르고 이름 뒤에 학번 끝 두 자리를 붙여 주세요 (예: 홍길동23).',
+  );
 }
 
 async function upload() {
@@ -304,14 +338,28 @@ async function upload() {
     const gh = new GitHub(cfg, token, {
       onWait: (ms) => showProgress(`GitHub이 붐벼서 ${Math.ceil(ms / 1000)}초 기다렸다가 이어서 올려요…`, 0.5),
     });
+    // 이름 칸을 채울 때 한 번 봤어도, 올리는 지금 다시 본다 (그사이 다른 사람이 올렸을 수 있음)
+    const slot = await peekApp(gh, name);
+    if (slot.sha && !isMine(slot.sha) && !confirmOverwrite(slot, name)) {
+      showExisting(slot, name);
+      showStatus('', '올리지 않았어요.', '이름 뒤에 학번 끝 두 자리를 붙여 다시 올려 주세요 (예: 홍길동23).');
+      els.name.focus();
+      return;
+    }
     const files = await readAll(picked.files);
-    const item = await uploadApp(gh, { name, title: els.title.value, entry: picked.entry, files }, (done, total) =>
+    const item = await uploadApp(gh, { name, title: els.title.value, entry: picked.entry, files, expect: slot.sha }, (done, total) =>
       showProgress(`올리는 중… ${done}/${total}`, 0.05 + 0.85 * (total ? done / total : 1)));
+    rememberMine(item.sha);
     els.existing.hidden = true;
     showStatus('ok', '올렸어요!',
       `${formatTime(item.at)} · 파일 ${item.files}개 · ${formatBytes(item.bytes)}. 발표 화면에 바로 나타나요. 고친 뒤 다시 올리면 새 것으로 바뀌어요.`);
   } catch (err) {
     if (err.code === 'bad-code') { fieldError('code', err.message); els.code.focus(); }
+    if (err.code === 'conflict') {
+      showStatus('error', err.message, err.detail);
+      checkExisting();
+      return;
+    }
     showStatus('error', err.message || '올리지 못했어요.', null, err.detail);
   } finally {
     setBusy(false);

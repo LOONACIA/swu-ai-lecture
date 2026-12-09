@@ -201,8 +201,9 @@ function githubError(status, message) {
 }
 
 /* ---------- 앱 올리기 · 목록 ---------- */
-// 학생마다 저장용 저장소의 브랜치 app/<id> 하나를 쓴다.
-// 올릴 때마다 부모 없는 커밋을 새로 만들어 브랜치를 옮기므로 학생끼리 부딪히지 않는다.
+// 학생마다 저장용 저장소의 브랜치 app/<id> 하나를 쓴다 (id는 이름으로 정해져서, 이름이 같으면 같은 자리).
+// 올릴 때마다 커밋을 새로 만들어 브랜치를 옮긴다. 새 커밋의 부모는 올리기 직전에 확인한 커밋이고,
+// 브랜치는 fast-forward로만 옮긴다. 그사이 같은 이름으로 누가 올렸으면 GitHub이 거절해서 덮어쓰지 않는다.
 // 이름 · 앱 이름 · 첫 화면 파일은 커밋 메시지에 JSON으로 넣는다.
 
 const strictUtf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
@@ -234,12 +235,21 @@ async function previousBlobs(gh, sha) {
   }
 }
 
-export async function uploadApp(gh, { name, title, entry, files }, onProgress) {
+export class ConflictError extends AppError {
+  constructor() {
+    super('conflict', '방금 다른 사람이 같은 이름으로 올렸어요.',
+      '내 앱은 올라가지 않았어요. 다른 사람이면 이름 뒤에 학번 끝 두 자리를 붙여 다시 올려 주세요.');
+  }
+}
+
+// expect: 올리기 직전에 확인한 이 이름 자리의 커밋 (peekApp의 sha, 없으면 null).
+// 브랜치가 아직 그 커밋일 때만 옮기고, 아니면 ConflictError를 던진다.
+export async function uploadApp(gh, { name, title, entry, files, expect }, onProgress) {
   const id = await appIdFor(name);
+  const prevSha = expect === undefined ? await refSha(gh, id) : expect;
   // 쓰기 요청은 반 전체가 한 토큰으로 시간당 500회를 나눠 쓴다.
   // 그래서 다시 올릴 때 바뀌지 않은 이진 파일(이미지 등)은 보내지 않고 저장소에 있는 것을 가리킨다.
   // 텍스트 파일은 원래 트리 요청 하나에 같이 실려 가서 따로 요청이 들지 않는다.
-  const prevSha = await refSha(gh, id);
   const known = await previousBlobs(gh, prevSha);
   const tree = [];
   let done = 0;
@@ -271,19 +281,27 @@ export async function uploadApp(gh, { name, title, entry, files }, onProgress) {
   const commit = await gh.req('POST', '/git/commits', {
     message: `${headline}\n\n${META_MARK}${JSON.stringify(meta)}`,
     tree: createdTree.sha,
-    parents: [],
+    parents: prevSha ? [prevSha] : [],
   });
 
-  // 처음이면 브랜치를 만들고, 있으면 옮긴다 (두 탭에서 동시에 올리는 경우를 위해 실패하면 반대로 한 번 더)
+  // 처음이면 브랜치를 만들고, 있으면 fast-forward로만 옮긴다 (force 없음).
+  // 브랜치가 이미 생겼거나 다른 커밋으로 옮겨졌으면 GitHub이 422로 거절한다 → 다른 사람이 그사이 올린 것.
   const ref = `heads/app/${id}`;
-  const move = () => gh.req('PATCH', `/git/refs/${ref}`, { sha: commit.sha, force: true });
   const create = () => gh.req('POST', '/git/refs', { ref: `refs/${ref}`, sha: commit.sha });
-  const [first, second] = prevSha ? [move, create] : [create, move];
   try {
-    await first();
+    if (prevSha) await gh.req('PATCH', `/git/refs/${ref}`, { sha: commit.sha, force: false });
+    else await create();
   } catch (err) {
     if (err.status !== 422 && err.status !== 404) throw err;
-    await second();
+    const now = await refSha(gh, id);
+    if (now === commit.sha) {
+      // 응답만 실패하고 실제로는 옮겨졌음 (재시도 중 생길 수 있음)
+    } else if (now === null && prevSha) {
+      // 확인한 뒤 브랜치가 지워짐 (강사가 정리): 비어 있는 자리이므로 새로 만든다
+      try { await create(); } catch (e) { throw e.status === 422 ? new ConflictError() : e; }
+    } else {
+      throw new ConflictError();
+    }
   }
   return { id, sha: commit.sha, tree: createdTree.sha, at: commit.committer?.date || new Date().toISOString(), ...meta };
 }
@@ -311,10 +329,11 @@ async function readItem(gh, id, sha) {
   return meta && { id, sha: commit.sha, tree: commit.tree.sha, at: commit.committer?.date, ...meta };
 }
 
-export async function findApp(gh, name) {
+// 이 이름 자리에 지금 무엇이 있는지. sha: 브랜치가 가리키는 커밋(없으면 null), item: 읽은 앱 정보
+export async function peekApp(gh, name) {
   const id = await appIdFor(name);
   const sha = await refSha(gh, id);
-  return sha ? readItem(gh, id, sha) : null;
+  return { id, sha, item: sha ? await readItem(gh, id, sha) : null };
 }
 
 // memo: 커밋 sha → 항목. 커밋은 바뀌지 않으니 한 번 읽은 것은 다시 묻지 않는다.
