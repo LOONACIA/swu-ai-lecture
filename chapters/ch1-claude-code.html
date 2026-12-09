@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. 클로드 코드 이해하기 · 바이브 코딩 특강</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+
+<!-- ===== 챕터 페이지 ===== -->
+<main class="page">
+  <nav class="crumbs"><a href="../index.html">← 강의 홈</a><span>/</span><span>Chapter 1</span></nav>
+
+  <header class="page-head">
+    <span class="eyebrow">Chapter 1</span>
+    <h1>클로드 코드 이해하기</h1>
+    <p class="sub">클로드 코드가 어떻게 일하는지 이해하고, 설치와 실전 사용 팁까지 정리합니다.</p>
+    <div class="meta"><span>슬라이드 <b data-slide-count></b>장</span><span>약 <b>1시간 20분</b></span></div>
+    <div class="actions"><a class="btn" href="#1">▶ 슬라이드 시작</a><a class="btn ghost" href="#setup">설치와 로그인 안내</a></div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">슬라이드 <small>카드를 누르면 그 슬라이드부터 · ←/→ 이동 · Esc 목록 · F 전체 화면</small></h2>
+    <div class="slide-grid" data-slide-grid></div>
+  </section>
+
+  <section class="section" id="setup">
+    <h2 class="section-title">설치와 로그인</h2>
+    <div class="prose">
+      <h3>설치</h3>
+      <p>Windows에서는 PowerShell에서 아래 명령을 실행합니다. 관리자 권한은 필요 없습니다.</p>
+<pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+      <p>macOS · Linux에서는 터미널에서 실행합니다.</p>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+      <p>설치가 끝나면 <b>새 터미널</b>을 열고 <code>claude --version</code>으로 버전이 나오는지 확인합니다. VS Code 안의 터미널에서 <code>claude</code>를 찾지 못하면 VS Code를 껐다 다시 엽니다. 그래도 문제가 있으면 <code>claude doctor</code>로 설치 상태를 진단합니다.</p>
+      <p>클로드 코드는 Pro · Max · Team · Enterprise 등 유료 계정이 필요합니다. Free 플랜으로는 쓸 수 없습니다.</p>
+      <p><b>설치가 안 될 때</b></p>
+      <ul>
+        <li><b><code>'irm' is not recognized</code>가 나오면</b> CMD에서 실행한 것입니다. PowerShell에서 다시 실행합니다.</li>
+        <li><b>설치 끝에 <code>Setup notes:</code> 경고가 나오면</b> 설치 폴더 <code>%USERPROFILE%\.local\bin</code>이 PATH에 없는 것입니다. 이 폴더를 사용자 PATH에 추가하고 새 터미널을 엽니다.</li>
+        <li><b>TLS 관련 오류가 나오면</b> 아래 명령을 먼저 실행한 뒤 설치 명령을 다시 실행합니다.
+<pre><code>[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12</code></pre></li>
+        <li><b>HTML이나 <code>System.Xml.XmlDocument</code> 오류가 나오면</b> 설치 스크립트 대신 웹 페이지를 받은 것입니다. 잠시 뒤 다시 실행하거나 <code>winget install Anthropic.ClaudeCode</code>로 설치합니다.</li>
+      </ul>
+
+      <h3>실행과 로그인</h3>
+      <ol>
+        <li>VS Code를 열고 <b>파일 → 폴더 열기</b>에서 <code>C:\workspace</code>를 엽니다.</li>
+        <li><b>터미널 → 새 터미널</b>(<code>Ctrl</code>+<code>`</code>)을 열고 아래를 입력합니다.
+<pre><code>mkdir hello
+cd hello
+claude</code></pre></li>
+        <li>처음 실행하면 브라우저가 열립니다. 로그인한 뒤 터미널로 돌아와 <code>Login successful</code>이 보이면 <code>Enter</code>를 누릅니다.</li>
+        <li>이 폴더를 신뢰하는지 묻는 창이 뜹니다. 방금 만든 <code>hello</code> 폴더인지 확인하고 수락합니다. 처음 여는 폴더마다 한 번씩 묻습니다.</li>
+        <li>입력창 위에 버전, 모델, 작업 폴더가 보이면 준비가 끝납니다.</li>
+      </ol>
+      <p><b>로그인이 안 될 때</b></p>
+      <ul>
+        <li><b>브라우저가 열리지 않으면</b> 터미널에서 <code>c</code>를 눌러 로그인 주소를 복사하고, 브라우저 주소창에 붙여넣습니다.</li>
+        <li><b>브라우저에 코드가 나오면</b> 코드를 모두 복사해 터미널의 <code>Paste code here if prompted</code> 자리에 붙여넣습니다.</li>
+        <li><b>다른 계정으로 로그인했으면</b> 클로드 코드 입력창에 <code>/login</code>을 입력해 다시 로그인합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="ch0-intro.html"><span class="dir">← 이전 챕터</span><span class="to">Chapter 0 · 들어가며</span></a>
+    <a class="next" href="ch2-vibe-coding.html"><span class="dir">다음 챕터 →</span><span class="to">Chapter 2 · 바이브 코딩</span></a>
+  </nav>
+</main>
+
+<!-- ===== 슬라이드 ===== -->
+<div class="deck" data-title="Chapter 1">
+
+  <section class="slide cover" data-title="클로드 코드 이해하기">
+    <div class="kicker">Chapter 1</div>
+    <h1>클로드 코드<br>이해하기</h1>
+  </section>
+
+  <section class="slide">
+    <h2>에이전트 루프</h2>
+    <p class="lead">작업이 끝날 때까지 반복되는 세 단계</p>
+    <div class="body">
+      <div class="flow">
+        <div class="card teal">
+          <h3><i class="ico search"></i>컨텍스트 수집</h3>
+          <p>파일 읽기,<br>파일·내용 검색</p>
+          <p class="ex">Read · Glob · Grep</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card accent">
+          <h3><i class="ico file-pen"></i>작업 수행</h3>
+          <p>파일 생성·편집,<br>명령 실행</p>
+          <p class="ex">Edit · Write · Bash</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card green">
+          <h3><i class="ico circle-check"></i>결과 검증</h3>
+          <p>변경 내용 확인,<br>실행, 테스트</p>
+          <p class="ex">Read · Bash</p>
+        </div>
+      </div>
+      <div class="callout">요청에 따라 루프가 달라진다.<br>질문은 <b>컨텍스트 수집만으로</b> 끝나기도 하고, 버그 수정은 <b>세 단계를 여러 번</b> 돌기도 한다.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>예시: 평균 계산 버그 수정</h2>
+    <p class="lead">단계별 도구 호출 화면</p>
+    <div class="body">
+      <div class="cols split-r">
+        <div class="term">
+          <div class="cap">예시 화면 · 실제 표시는 조금 다를 수 있습니다</div>
+          <div class="you">평균 점수가 127.5점으로 나와. 고쳐줘</div>
+          <div class="gap"></div>
+          <div class="tool">Read(score.py)</div>
+          <div class="out">Read 12 lines</div>
+          <div class="ai">과목은 3개인데 합계를 2로 나누고 있습니다.</div>
+          <div class="tool">Edit(score.py)</div>
+          <div class="out">1줄 수정</div>
+          <div class="tool">Bash(python score.py)</div>
+          <div class="out">평균: 85.0</div>
+          <div class="ai">고쳤습니다. 평균이 85.0점으로 나옵니다.</div>
+        </div>
+        <ol class="steps">
+          <li><span><b>컨텍스트 수집</b> <code>Read</code><br>파일을 읽고 원인을 찾았다</span></li>
+          <li><span><b>작업 수행</b> <code>Edit</code><br>코드를 고쳤다</span></li>
+          <li><span><b>결과 검증</b> <code>Bash</code><br>실행해서 결과를 확인했다</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>모델 + 내장 도구</h2>
+    <p class="lead">에이전트 루프의 두 구성 요소</p>
+    <div class="body wide">
+      <div class="cols split" style="grid-template-columns:0.74fr 1.26fr">
+        <div class="card teal">
+          <div class="card-label">모델</div>
+          <h3>Claude</h3>
+          <p>요청을 이해하고, 무엇을 할지 판단한다</p>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin-top:14px;font-size:19px;color:var(--text-2)">
+            <b>Fable</b><span>가장 어렵고 오래 걸리는 작업</span>
+            <b>Opus</b><span>복잡한 추론</span>
+            <b>Sonnet</b><span>일상적인 코딩</span>
+            <b>Haiku</b><span>빠르고 간단한 작업</span>
+          </div>
+        </div>
+        <table>
+          <tr><th>도구 종류</th><th>하는 일</th><th>이름</th></tr>
+          <tr><td>파일 작업</td><td>읽기 · 생성 · 편집</td><td>Read · Write · Edit</td></tr>
+          <tr><td>검색</td><td>파일 · 내용 검색</td><td>Glob · Grep</td></tr>
+          <tr><td>실행</td><td>명령 실행</td><td>Bash · PowerShell</td></tr>
+          <tr><td>웹</td><td>웹 검색 · 문서 조회</td><td>WebSearch · WebFetch</td></tr>
+          <tr><td>코드 인텔리전스</td><td>타입 오류 확인 · 정의로 이동</td><td>LSP (플러그인 필요)</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Claude의 접근 범위</h2>
+    <p class="lead">클로드 코드를 실행한 폴더가 기준</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card"><h3><i class="ico folder"></i>프로젝트</h3><p>현재 폴더와 하위 폴더의 파일, 허락받은 다른 위치의 파일</p></div>
+        <div class="card"><h3><i class="ico square-terminal"></i>터미널</h3><p>내가 실행할 수 있는 모든 명령: 빌드, git, 패키지 설치, 스크립트</p></div>
+        <div class="card"><h3><i class="ico git-branch"></i>git 상태</h3><p>현재 브랜치, 커밋하지 않은 변경 사항, 최근 커밋 기록</p></div>
+        <div class="card"><h3><i class="ico file-text"></i>CLAUDE.md</h3><p>세션을 시작할 때마다 읽는<br>프로젝트 지침과 규칙</p></div>
+        <div class="card"><h3><i class="ico brain"></i>자동 메모리</h3><p>작업하면서 Claude가 스스로 저장한 내용 (예: 사용자 선호)</p></div>
+        <div class="card"><h3><i class="ico puzzle"></i>확장</h3><p>MCP 서버, Skills, 서브에이전트,<br>Claude in Chrome</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>환경 및 인터페이스</h2>
+    <p class="lead">코드 실행 위치와 상호작용 방식</p>
+    <div class="body">
+      <div>
+        <div class="card-label">실행 환경</div>
+        <div class="cols c3">
+          <div class="card"><h3><i class="ico laptop"></i>로컬</h3><p>내 컴퓨터 (기본값)</p><p class="ex">파일 · 도구 · 환경에 전체 접근</p></div>
+          <div class="card"><h3><i class="ico cloud"></i>클라우드</h3><p>Anthropic이 관리하는 VM</p><p class="ex">작업 위임, 로컬에 없는 저장소 작업</p></div>
+          <div class="card"><h3><i class="ico monitor-smartphone"></i>원격 제어</h3><p>내 컴퓨터, 브라우저로 제어</p><p class="ex">웹 화면을 쓰면서 파일은 로컬에 유지</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-label">인터페이스</div>
+        <div class="tiles">
+          <div><i class="ico square-terminal"></i>터미널</div>
+          <div><i class="ico app-window"></i>데스크톱 앱</div>
+          <div><i class="ico code-xml"></i>IDE 확장</div>
+          <div><i class="ico globe"></i>claude.ai/code</div>
+          <div><i class="ico monitor-smartphone"></i>Remote Control</div>
+          <div><i class="ico workflow"></i>CI/CD 파이프라인</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>세션</h2>
+    <p class="lead">메시지 · 도구 호출 · 결과가 내 컴퓨터에 저장되는 대화 단위</p>
+    <div class="body">
+      <div class="cols">
+        <div class="card">
+          <h3 class="cmd"><i class="ico undo-2"></i>되감기<code>/rewind</code></h3>
+          <p>이전 시점으로 대화와 파일 복원</p>
+        </div>
+        <div class="card">
+          <h3 class="cmd"><i class="ico history"></i>최근 세션 재개<code>claude --continue</code></h3>
+          <p>가장 최근 세션의 중단 지점부터 이어서 작업</p>
+        </div>
+        <div class="card">
+          <h3 class="cmd"><i class="ico list"></i>목록에서 재개<code>claude --resume</code></h3>
+          <p>이 폴더에 저장된 세션 중에서 선택<br>클로드 코드 실행 중에는 <code>/resume</code></p>
+        </div>
+        <div class="card">
+          <h3 class="cmd"><i class="ico git-fork"></i>포크<code>/branch</code></h3>
+          <p>대화 기록을 새 세션으로 복사해 다른 방향 시도<br>원본은 그대로 유지</p>
+        </div>
+      </div>
+      <div class="callout" style="align-self:stretch"><b>세션은 독립적이다.</b> 이전 대화 없이 시작하고, 계속 유지할 내용은 자동 메모리와 CLAUDE.md로 이어진다.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>확장 기능</h2>
+    <p class="lead">에이전트 루프 위에 붙이는 기능</p>
+    <div class="body">
+      <div class="cols ext">
+        <div class="card">
+          <h3><i class="ico file-text"></i>CLAUDE.md</h3>
+          <p>매 세션 읽는 프로젝트 지침</p>
+          <p class="ex">매 요청마다 전체</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico book-open"></i>Skills</h3>
+          <p>재사용할 지식과 작업 절차</p>
+          <p class="ex">평소엔 설명만</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico plug"></i>MCP</h3>
+          <p>외부 서비스와 도구 연결</p>
+          <p class="ex">평소엔 도구 이름만</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico bot"></i>Subagents</h3>
+          <p>별도 컨텍스트의 보조 에이전트</p>
+          <p class="ex">메인에는 요약만</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico zap"></i>Hooks</h3>
+          <p>정해진 시점에 자동 실행</p>
+          <p class="ex">컨텍스트 사용 없음</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico package"></i>Plugins</h3>
+          <p>위 기능을 묶어 설치하는 패키지</p>
+          <p class="ex">담긴 기능만큼</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>컨텍스트 윈도우</h2>
+    <p class="lead">세션 시작부터 채워지는 정보 7가지</p>
+    <div class="body">
+      <div class="ctx-bar parts">
+        <span class="c1" style="flex:1.5">시스템 지침</span>
+        <span class="c1" style="flex:1.3">CLAUDE.md</span>
+        <span class="c1" style="flex:1.3">자동 메모리</span>
+        <span class="c1" style="flex:0.8">스킬</span>
+        <span class="c3" style="flex:1.4">대화 기록</span>
+        <span class="c3" style="flex:2">파일 내용</span>
+        <span class="c3" style="flex:1.5">명령 출력</span>
+        <span class="free" style="flex:2">남은 공간</span>
+      </div>
+      <div class="cols">
+        <div class="card teal">
+          <h3><i class="ico circle-play"></i>세션 시작 시 로드</h3>
+          <dl class="defs">
+            <dt>시스템 지침</dt><dd>클로드 코드의 기본 지침</dd>
+            <dt>CLAUDE.md</dt><dd>프로젝트 지침과 규칙</dd>
+            <dt>자동 메모리</dt><dd>Claude가 스스로 저장한 내용</dd>
+            <dt>스킬</dt><dd>이름과 설명 (본문은 사용할 때)</dd>
+          </dl>
+        </div>
+        <div class="card accent">
+          <h3><i class="ico circle-plus"></i>작업 중 추가</h3>
+          <dl class="defs">
+            <dt>대화 기록</dt><dd>내 프롬프트와 Claude의 응답</dd>
+            <dt>파일 내용</dt><dd>Claude가 읽은 파일</dd>
+            <dt>명령 출력</dt><dd>실행한 명령의 결과</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="callout">Claude는 <b>컨텍스트에 있는 것만</b> 안다.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>컨텍스트 누적</h2>
+    <p class="lead">매 턴 다시 보내는 이전 대화 전체 + 새 프롬프트</p>
+    <div class="body">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center">
+          <span class="dim" style="font:700 18px/1 var(--mono-ko)">턴 1</span>
+          <div class="ctx-bar" style="height:54px"><span class="c1" style="flex:2.2">시작 시 로드</span><span class="c3" style="flex:1.3">프롬프트 1</span><span class="free" style="flex:8.5">남은 공간</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center">
+          <span class="dim" style="font:700 18px/1 var(--mono-ko)">턴 2</span>
+          <div class="ctx-bar" style="height:54px"><span class="c1" style="flex:2.2">시작 시 로드</span><span class="c4" style="flex:3">턴 1 전체</span><span class="c3" style="flex:1.3">프롬프트 2</span><span class="free" style="flex:5.5">남은 공간</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center">
+          <span class="dim" style="font:700 18px/1 var(--mono-ko)">턴 3</span>
+          <div class="ctx-bar" style="height:54px"><span class="c1" style="flex:2.2">시작 시 로드</span><span class="c4" style="flex:6">턴 1~2 전체</span><span class="c3" style="flex:1.3">프롬프트 3</span><span class="free" style="flex:2.5">남은 공간</span></div>
+        </div>
+      </div>
+      <div class="callout key"><b>대화가 길어질수록 매 턴 사용량 증가</b><span>모델은 이전 턴을 기억하지 않아 매번 전체를 다시 읽는다</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>/context</h2>
+    <p class="lead">항목별 컨텍스트 사용량을 보여주는 명령</p>
+    <div class="body">
+      <div class="cols split">
+        <div class="term">
+          <div class="cap">예시 화면 · 실제 표시는 조금 다를 수 있습니다</div>
+          <div class="you">/context</div>
+          <div class="gap"></div>
+          <div class="dim">Context Usage</div>
+          <div class="ctx-grid">
+            <span class="c1"></span><span class="c4"></span><span class="c4"></span><span class="c4"></span><span class="c4"></span><span class="c4"></span><span class="c2"></span><span class="c5"></span><span class="c5"></span><span class="c5"></span>
+            <span class="c3"></span><span class="c3"></span><span class="c3"></span><span class="c3"></span><span class="c3"></span><span class="c3"></span><span class="c3"></span><span class="c3"></span><span class="c3"></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="buf"></span><span class="buf"></span>
+          </div>
+        </div>
+        <table class="tight">
+          <tr><td><span class="sw c1"></span>System prompt</td><td>시스템 지침</td></tr>
+          <tr><td><span class="sw c4"></span>System tools</td><td>내장 도구의 사용 설명</td></tr>
+          <tr><td><span class="sw c2"></span>Memory files</td><td>CLAUDE.md · 자동 메모리</td></tr>
+          <tr><td><span class="sw c5"></span>Skills</td><td>스킬 이름과 설명</td></tr>
+          <tr><td><span class="sw c3"></span>Messages</td><td>대화 기록 · 파일 내용 · 명령 출력</td></tr>
+          <tr><td><span class="sw"></span>Free space</td><td>남은 공간</td></tr>
+          <tr><td><span class="sw buf"></span>Autocompact buffer</td><td>자동 요약을 위한 예비 공간</td></tr>
+        </table>
+      </div>
+      <div class="callout">작업할수록 커지는 칸은 <b>Messages</b>다.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>컨텍스트 로트</h2>
+    <p class="lead">컨텍스트가 길어질수록 정확도가 떨어지는 현상</p>
+    <div class="body">
+      <div class="flow two">
+        <div class="card accent">
+          <h3><i class="ico layers"></i>쌓이는 내용</h3>
+          <ul class="marks dot">
+            <li>지난 작업의 대화와 파일</li>
+            <li>실패한 수정 시도</li>
+            <li>길어진 대화</li>
+          </ul>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card red">
+          <h3><i class="ico circle-alert"></i>나타나는 신호</h3>
+          <ul class="marks dot">
+            <li>지난 작업 내용이 뒤섞임</li>
+            <li>같은 실수 반복</li>
+            <li>처음 지시 누락</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout key"><b>같은 수정을 두 번 실패하면 <code>/clear</code></b><span>실패한 시도까지 매번 다시 읽기 때문</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>/clear · /compact</h2>
+    <p class="lead">컨텍스트를 직접 관리하는 명령</p>
+    <div class="body">
+      <table>
+        <tr><th>명령</th><th>하는 일</th><th>언제 쓰나</th></tr>
+        <tr><td><code>/clear</code></td><td>대화를 비우고 새로 시작<br><span class="dim">이전 대화는 <code>/resume</code>으로 다시 열기 가능</span></td><td>다른 작업으로 넘어갈 때<br>같은 수정을 두 번 실패했을 때</td></tr>
+        <tr><td><code>/compact</code></td><td>지금까지의 대화를 요약해 공간 확보<br><span class="dim">남길 내용 지정 가능 (예: <code>/compact 디자인 결정 위주로</code>)</span></td><td>같은 작업을 이어 가는데<br>대화가 길어졌을 때</td></tr>
+      </table>
+      <div class="callout"><code>/clear</code>를 해도 <b>파일은 그대로</b>다. 비워지는 건 컨텍스트뿐이다.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>auto-compact</h2>
+    <p class="lead">가득 차기 전에 자동으로 실행되는 <code>/compact</code></p>
+    <div class="body">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center">
+          <span class="dim" style="font:700 18px/1 var(--font)">요약 전</span>
+          <div class="ctx-bar" style="height:54px"><span class="c1" style="flex:2.2">시작 시 로드</span><span class="c4" style="flex:8.2">대화 기록 · 파일 내용 · 명령 출력</span><span class="free" style="flex:1"></span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center">
+          <span class="dim" style="font:700 18px/1 var(--font)">요약 후</span>
+          <div class="ctx-bar parts" style="height:54px"><span class="c1" style="flex:2.2">시작 시 로드</span><span class="c4" style="flex:1.5">요약</span><span class="c4" style="flex:1.7">최근 파일</span><span class="free" style="flex:6">남은 공간</span></div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="card green">
+          <h3><i class="ico circle-check"></i>요약에 남는 것</h3>
+          <p>내 요청, 핵심 코드</p>
+        </div>
+        <div class="card red">
+          <h3><i class="ico circle-minus"></i>빠질 수 있는 것</h3>
+          <p>대화 초반의 자세한 지침</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Permission Mode</h2>
+    <p class="lead"><kbd>Shift</kbd> + <kbd>Tab</kbd>으로 전환, 입력창 아래 상태줄에 현재 모드 표시</p>
+    <div class="body">
+      <table class="tight modes">
+        <tr><th>모드</th><th>묻지 않고 하는 일</th><th>언제 쓰나</th></tr>
+        <tr><td>Manual</td><td>작업 폴더 안 파일 읽기<br><span class="dim">수정·명령은 승인 필요</span></td><td class="nw">처음 배울 때, 낯선 작업</td></tr>
+        <tr><td>Accept edits</td><td>파일 편집<br><span class="dim">폴더 생성·이동·복사 같은 기본 명령</span></td><td class="nw">결과를 보며 빠르게 고칠 때</td></tr>
+        <tr><td>Plan</td><td>읽기와 계획 제안<br><span class="dim">파일 수정 없음</span></td><td class="nw">큰 작업을 시작하기 전</td></tr>
+        <tr><td>Auto</td><td>대부분의 작업<br><span class="dim">별도 AI 모델이 위험한 작업 차단</span></td><td class="nw">익숙해진 뒤, 긴 작업</td></tr>
+        <tr><td class="red">Bypass permissions</td><td>모든 작업<br><span class="dim">아래 옵션으로 실행할 때만 전환 가능</span><br><code>--dangerously-skip-permissions</code></td><td class="nw">장시간 대규모 작업<br><span class="dim">격리된 컨테이너·VM 권장</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>클로드 코드 설치</h2>
+    <p class="lead">Windows PowerShell 한 줄 설치</p>
+    <div class="body">
+      <div class="cols split">
+        <ol class="steps">
+          <li><span>PowerShell에서 설치 명령 실행<br><span class="dim">관리자 권한 불필요</span></span></li>
+          <li><span>설치 후 새 터미널 열기</span></li>
+          <li><span><code>claude --version</code>으로 버전 확인</span></li>
+          <li><span>문제가 있으면 <code>claude doctor</code>로 진단</span></li>
+        </ol>
+        <div class="term">
+          <div class="cap">예시 화면 · Windows PowerShell</div>
+          <div><span class="dim">PS C:\&gt;</span> irm https://claude.ai/install.ps1 | iex</div>
+          <div class="gap"></div>
+          <div class="dim">새 터미널에서</div>
+          <div><span class="dim">PS C:\&gt;</span> claude --version</div>
+          <div class="dim">2.x.x (Claude Code)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>클로드 코드 실행과 로그인</h2>
+    <p class="lead">작업 폴더에서 실행, 첫 실행 때 브라우저 로그인</p>
+    <div class="body">
+      <div class="cols split">
+        <ol class="steps">
+          <li><span>작업 폴더 생성 후 이동</span></li>
+          <li><span><code>claude</code> 실행</span></li>
+          <li><span>브라우저 로그인 후 터미널에서 <kbd>Enter</kbd></span></li>
+          <li><span>폴더 신뢰 확인 창에서 수락</span></li>
+          <li><span>시작 화면에서 버전 · 모델 · 작업 폴더 확인</span></li>
+        </ol>
+        <div class="term">
+          <div class="cap">예시 화면 · 실제 표시는 조금 다를 수 있습니다</div>
+          <div><span class="dim">PS C:\workspace&gt;</span> mkdir hello</div>
+          <div><span class="dim">PS C:\workspace&gt;</span> cd hello</div>
+          <div><span class="dim">PS C:\workspace\hello&gt;</span> claude</div>
+          <div class="gap"></div>
+          <div>Login successful</div>
+          <div class="gap"></div>
+          <div><b>Claude Code</b> <span class="dim">v2.x.x</span></div>
+          <div class="dim">Opus 5.5</div>
+          <div class="dim">C:\workspace\hello</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>자주 쓰는 단축키</h2>
+    <p class="lead">작업 제어와 입력에 쓰는 키</p>
+    <div class="body wide">
+      <div class="keygrid">
+        <p class="row-label">작업 제어</p>
+        <div class="card kc w4">
+          <div class="k"><kbd>Esc</kbd></div>
+          <h3>작업 중단</h3>
+          <p>그때까지 한 작업은 유지</p>
+        </div>
+        <div class="card kc w4">
+          <div class="k"><kbd>Esc</kbd> <kbd>Esc</kbd></div>
+          <h3>되감기</h3>
+          <p>입력창이 비어 있을 때 · <code>/rewind</code>와 같음</p>
+        </div>
+        <div class="card kc w4">
+          <div class="k"><kbd>Shift</kbd>+<kbd>Tab</kbd></div>
+          <h3>Permission Mode 전환</h3>
+          <p>누를 때마다 다음 모드로</p>
+        </div>
+        <p class="row-label">입력</p>
+        <div class="card kc w4">
+          <div class="k">탐색기 → 입력창</div>
+          <h3>파일 끌어다 놓기</h3>
+          <p>입력창에 파일 경로 입력 · 이미지도 가능</p>
+        </div>
+        <div class="card kc w4">
+          <div class="k"><kbd>!</kbd></div>
+          <h3>명령 직접 실행</h3>
+          <p>실행 결과도 대화에 추가</p>
+        </div>
+        <div class="card kc w4">
+          <div class="k"><kbd>Alt</kbd>+<kbd>V</kbd></div>
+          <h3>이미지 붙여넣기</h3>
+          <p>Windows 기준</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>구체적인 프롬프트</h2>
+    <p class="lead">Claude가 알 수 없는 정보까지 담은 프롬프트</p>
+    <div class="body">
+      <div class="flow two">
+        <div class="card red">
+          <div class="card-label">모호한 프롬프트</div>
+          <div class="say">평균이 이상해. 고쳐줘</div>
+          <p class="ex">어느 파일의 무엇이 문제인지 Claude가 추측</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card green">
+          <div class="card-label">구체적인 프롬프트</div>
+          <dl class="defs">
+            <dt>위치</dt><dd><code>score.py</code>의 평균 계산</dd>
+            <dt>증상</dt><dd>세 과목(80 · 85 · 90) 평균이 127.5점</dd>
+            <dt>조건</dt><dd>다른 함수는 그대로</dd>
+            <dt>확인</dt><dd><code>python score.py</code>로 85.0 확인</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="callout">필요한 자료는 설명 대신 직접 전달: <b>파일 끌어다 놓기 · 에러 메시지 · 스크린샷</b></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>큰 작업엔 계획 먼저</h2>
+    <p class="lead">파일을 고치기 전에 탐색과 계획부터</p>
+    <div class="body wide">
+      <div class="flow">
+        <div class="card teal">
+          <h3><i class="ico search"></i>탐색</h3>
+          <p>관련 파일을 읽고<br>구조 파악</p>
+          <p class="ex">Plan · 파일 수정 없음</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card teal">
+          <h3><i class="ico list"></i>계획</h3>
+          <p>고칠 파일과 순서 제안<br>검토 후 승인</p>
+          <p class="ex">Plan</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card accent">
+          <h3><i class="ico file-pen"></i>구현</h3>
+          <p>승인한 계획대로 수정<br>검증까지 한 번에</p>
+          <p class="ex">Accept edits · Auto</p>
+        </div>
+      </div>
+      <div class="callout">요구사항이 흐릿하면 구현 전에 <b>"나한테 먼저 질문해줘"</b></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>검증 수단 제공</h2>
+    <p class="lead">Claude가 스스로 확인하고 고칠 수 있게 하는 수단</p>
+    <div class="body">
+      <div class="flow two">
+        <div class="card red">
+          <h3><i class="ico circle-alert"></i>검증 수단이 없으면</h3>
+          <ul class="marks dot">
+            <li>완료된 것처럼 보이면 멈춤</li>
+            <li>덜 끝난 상태로 완료 보고</li>
+            <li>실수는 내가 발견할 때까지 그대로</li>
+          </ul>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card green">
+          <h3><i class="ico refresh-cw"></i>검증 수단이 있으면</h3>
+          <ul class="marks ok">
+            <li>수정 후 직접 확인 실행</li>
+            <li>실패하면 출력을 읽고 다시 수정</li>
+            <li>통과할 때까지 반복</li>
+          </ul>
+          <p class="ex">실행 결과 · 테스트 · 스크린샷</p>
+        </div>
+      </div>
+      <div class="callout key"><b>검증 없는 코드는 동작 여부를 모르는 코드</b><span>확인 명령은 CLAUDE.md에, 예외 없이 지켜야 하면 훅으로</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>방향 수정</h2>
+    <p class="lead">엇나간 작업을 일찍 바로잡는 순서</p>
+    <div class="body wide">
+      <div class="flow">
+        <div class="card">
+          <h3><i class="ico search"></i>처음 1분 확인</h3>
+          <p>읽는 파일과 방향이<br>맞는지 지켜보기</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card">
+          <h3><i class="ico circle-alert"></i>엇나가면 중단</h3>
+          <p><kbd>Esc</kbd>로 멈추고<br>방향 다시 지시</p>
+          <p class="ex">되돌릴 때는 <kbd>Esc</kbd> <kbd>Esc</kbd></p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card red">
+          <h3><i class="ico refresh-cw"></i>두 번 실패하면 새로</h3>
+          <p><code>/clear</code> 후<br>더 나은 프롬프트로 다시</p>
+          <p class="ex">세 번째 수정 대신 새 시작</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>컨텍스트 관리</h2>
+    <p class="lead">컨텍스트를 작고 깨끗하게 유지하는 세 가지 원칙</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card">
+          <h3><i class="ico message-square"></i>한 세션 한 작업</h3>
+          <p>작업이 바뀌면 <code>/clear</code></p>
+          <p class="ex">관련 없는 대화가 섞이지 않게</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico layers"></i>길어지면 요약</h3>
+          <p><code>/compact</code> + 남길 내용</p>
+          <p class="ex">예: <code>/compact 디자인 결정 위주로</code></p>
+        </div>
+        <div class="card">
+          <h3><i class="ico bot"></i>필요한 것만</h3>
+          <p>넓은 조사는 서브에이전트에게</p>
+          <p class="ex">메인에는 조사 결과 요약만</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>실전 팁 5가지</h2>
+    <div class="body wide">
+      <div class="cols five">
+        <div class="card">
+          <h3><i class="ico text-cursor-input"></i>구체적인 프롬프트</h3>
+          <p>위치 · 증상 · 조건 · 확인 방법</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico workflow"></i>큰 작업엔 계획 먼저</h3>
+          <p>Plan 모드로 탐색과 계획 후 구현</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico circle-check"></i>검증 수단 제공</h3>
+          <p>실수를 Claude가 먼저 발견</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico undo-2"></i>방향 수정</h3>
+          <p>엇나가면 <kbd>Esc</kbd><br>두 번 실패하면 <code>/clear</code></p>
+        </div>
+        <div class="card">
+          <h3><i class="ico layers"></i>컨텍스트 관리</h3>
+          <p>한 세션 한 작업<br>길어지면 <code>/compact</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="../assets/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. 하네스 엔지니어링 기초 · 바이브 코딩 특강</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+
+<!-- ===== 챕터 페이지 ===== -->
+<main class="page">
+  <nav class="crumbs"><a href="../index.html">← 강의 홈</a><span>/</span><span>Chapter 3</span></nav>
+
+  <header class="page-head">
+    <span class="eyebrow">Chapter 3</span>
+    <h1>하네스 엔지니어링 기초</h1>
+    <p class="sub">바이브 코딩의 한계를 짚고, 지켜야 할 기준을 CLAUDE.md · Skills · Hooks · MCP로 프로젝트에 남깁니다.</p>
+    <div class="meta"><span>슬라이드 <b data-slide-count></b>장</span><span>약 <b>2시간 10분</b></span><span>강의 + 실습</span></div>
+    <div class="actions"><a class="btn" href="#1">▶ 슬라이드 시작</a><a class="btn ghost" href="#practice">실습 안내</a></div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">슬라이드 <small>카드를 누르면 그 슬라이드부터 · ←/→ 이동 · Esc 목록 · F 전체 화면</small></h2>
+    <div class="slide-grid" data-slide-grid></div>
+  </section>
+
+  <section class="section" id="practice">
+    <h2 class="section-title">실습 안내</h2>
+    <div class="prose">
+      <p>Chapter 2에서 만든 앱에 지킬 기준을 CLAUDE.md로 남기고, 새 세션에서 앱을 이어 만들며 기준이 지켜지는지 점검합니다.</p>
+
+      <h3>1. CLAUDE.md 쓰기</h3>
+      <p>앱 폴더에 <code>CLAUDE.md</code>를 만들고 디자인 · 저장 방식 · 예외 처리 · 확인 방법처럼 앞으로 지킬 기준과 그 이유를 적습니다. 초안은 <code>/init</code>이나 프롬프트로 Claude에게 받고, 코드를 읽으면 알 수 있는 설명은 빼며 직접 다듬습니다. 확인 방법처럼 지켜졌는지 바로 눈에 보이는 기준을 하나 이상 넣어 두면 점검하기 쉽습니다. 예시:</p>
+<pre><code># 점심 메뉴 룰렛
+브라우저에서 index.html을 바로 열어 쓰는 웹앱
+
+## 기술
+- HTML · CSS · JavaScript만 사용. 설치나 빌드 없이 열려야 함
+- 데이터는 localStorage에 저장. 새 기능의 데이터도 새로고침 뒤 남게
+
+## 디자인
+- 새 화면도 기존 색 · 버튼 모양을 따름
+- 휴대폰 너비에서도 가로 스크롤 없이
+
+## 예외 처리
+- 빈 입력 · 중복 메뉴는 막고 화면에 이유를 표시
+
+## 확인 방법
+- 작업이 끝나면 내가 브라우저에서 눌러 볼 순서를 번호로 알려줄 것</code></pre>
+
+      <h3>2. 앱 이어 만들기</h3>
+      <p>Claude Code를 <code>/exit</code>로 끄고 <code>claude</code>를 다시 실행해, 새 세션에서 다음 기능을 요청합니다. CLAUDE.md는 세션을 시작할 때 읽습니다. 새 입력 칸 · 새 데이터 · 새 화면이 생기는 기능일수록 기준이 지켜졌는지 잘 드러납니다. 예: “자주 먹는 메뉴를 즐겨찾기로 표시하는 기능을 추가해줘”</p>
+
+      <h3>3. 기준 점검</h3>
+      <ul>
+        <li>CLAUDE.md의 기준(디자인 · 저장 · 예외 처리 · 확인 방법)을 따랐는지 봅니다.</li>
+        <li>어긋난 곳은 그 자리에서 고쳐 달라고 합니다.</li>
+        <li>두 번 고쳐 준 것은 CLAUDE.md에 한 줄로 더합니다.</li>
+      </ul>
+      <p>2와 3을 기능마다 반복합니다. CLAUDE.md를 고쳤다면 다음 기능은 새 세션에서 요청합니다.</p>
+
+      <h3>더 해 보기 (선택)</h3>
+      <p>남는 시간에는 앱을 계속 만들거나, 아래 가운데 하나를 내 앱에 적용합니다.</p>
+      <ul>
+        <li><b>Skill:</b> skill-creator 플러그인으로 작업 마무리 기록 스킬을 만듭니다. <code>/plugin install skill-creator@claude-plugins-official</code>로 설치하고 “skill-creator로 이 프로젝트에 작업 마무리를 기록하는 wrap-up 스킬 만들어줘”라고 입력한 뒤, 만들어진 <code>.claude/skills/wrap-up/SKILL.md</code>를 열어 보고 <code>/wrap-up</code>으로 실행합니다. 테스트까지 돌리면 시간이 오래 걸리니 스킬만 만들 때는 테스트는 건너뛰자고 말하면 됩니다.</li>
+        <li><b>Hook:</b> Claude가 입력을 기다릴 때 알림 창을 띄웁니다. 공식 문서의 Windows 예시를 프로젝트의 <code>.claude/settings.json</code>에 넣고 <code>/hooks</code>로 확인합니다. 알림 창은 바로 뜨지 않습니다. 승인 창이 뜨고 6초쯤 지나거나, 응답이 끝나고 1분쯤 입력이 없을 때 뜹니다. 창이 터미널 뒤에 열릴 수도 있습니다.</li>
+        <li><b>MCP:</b> <code>claude mcp add playwright npx @playwright/mcp@latest</code>로 브라우저를 연결하고, Claude에게 앱을 직접 열어 눌러 보게 합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="ch2-vibe-coding.html"><span class="dir">← 이전 챕터</span><span class="to">Chapter 2 · 바이브 코딩</span></a>
+    <a class="next" href="ch4-presentation.html"><span class="dir">다음 챕터 →</span><span class="to">Chapter 4 · 발표 및 Q&amp;A</span></a>
+  </nav>
+</main>
+
+<!-- ===== 슬라이드 ===== -->
+<div class="deck" data-title="Chapter 3">
+
+  <section class="slide cover" data-title="하네스 엔지니어링 기초">
+    <div class="kicker">Chapter 3</div>
+    <h1>하네스 엔지니어링 기초</h1>
+  </section>
+
+  <section class="slide">
+    <h2>바이브 코딩의 한계</h2>
+    <p class="lead">시스템 차원의 문제</p>
+    <div class="body">
+      <div class="callout key full"><span class="kicker">근본 한계</span><b>AI의 결과물을 제어할 장치가 없음</b></div>
+      <div class="nums">
+        <div><span class="n">01</span><span>프롬프트에 없는 건 AI가 알아서 결정</span></div>
+        <div><span class="n">02</span><span>새 세션은 지난 대화에서 정한 걸 모름</span></div>
+        <div><span class="n">03</span><span>함께 만들면 사람마다 기준이 다름</span></div>
+        <div><span class="n">04</span><span>검증은 매번 사람 몫</span></div>
+      </div>
+      <div class="callout teal full"><b>결론</b> · 프롬프트를 더 잘 써도 남는 문제, 대화 밖에서 결과물을 제어할 장치 필요</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>에이전틱 엔지니어링</h2>
+    <p class="lead">코딩 에이전트와 함께 소프트웨어를 만드는 방식</p>
+    <div class="body wide">
+      <p class="group-label">사람이 맡는 일 · Simon Willison (Django 공동 개발자)</p>
+      <div class="cols c4">
+        <div class="card">
+          <h3><i class="ico git-fork"></i>결정</h3>
+          <p>여러 해법 중 내 상황에 맞는 것 고르기</p>
+          <p class="ex end">“navigate those options and find the ones that are the best fit”</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico text-cursor-input"></i>구체화</h3>
+          <p>문제를 알맞은 수준으로 설명</p>
+          <p class="ex end">“specify those problems in the right level of detail”</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico circle-check"></i>검증</h3>
+          <p>확신이 들 때까지 확인하고 반복</p>
+          <p class="ex end">“verify and iterate on the results until we are confident”</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico wrench"></i>도구</h3>
+          <p>에이전트에게 필요한 도구 마련</p>
+          <p class="ex end">“provide our coding agents with the tools they need”</p>
+        </div>
+      </div>
+      <div class="cite"><b>개발자의 본업은 어떤 코드를 쓸지 정하는 일</b><span>“Writing code has never been the sole activity of a software engineer. The craft has always been figuring out what code to write.” · Simon Willison, Agentic Engineering Patterns</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>바이브 코딩과 에이전틱 엔지니어링</h2>
+    <p class="lead">누가 결정하고 누가 확인하는지의 차이</p>
+    <div class="body">
+      <div class="cols">
+        <div class="card accent">
+          <h3><i class="ico message-square"></i>바이브 코딩</h3>
+          <ul class="marks dot">
+            <li>원하는 결과만 말로 전달</li>
+            <li>나머지 결정은 AI에게</li>
+            <li>동작하면 그대로 수락</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <h3><i class="ico code-xml"></i>에이전틱 엔지니어링</h3>
+          <ul class="marks dot">
+            <li>구조 · 기술 선택은 내가 결정</li>
+            <li>AI가 쓴 코드를 읽고 검토</li>
+            <li>맞는지 판단하고 책임</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>같은 프롬프트, 다른 결과</h2>
+    <p class="lead">세션만 다른 두 번의 작업</p>
+    <div class="body wide">
+      <div class="cols vs">
+        <div class="card green">
+          <h3><i class="ico message-square"></i>Chapter 2 실습 세션</h3>
+          <ul class="marks dot">
+            <li>프롬프트 “즐겨찾기 기능을 추가해줘”</li>
+            <li>앞서 요청한 확인 순서</li>
+            <li>저장 방식 · 화면 기준도 대화 안에</li>
+          </ul>
+          <div class="res">
+            <span class="res-label">결과</span>
+            <p>기준대로 만들고 눌러 볼 순서까지 안내</p>
+          </div>
+        </div>
+        <div class="card red">
+          <h3><i class="ico circle-plus"></i>다음 날 새 세션</h3>
+          <ul class="marks dot">
+            <li>같은 Claude · 같은 프롬프트</li>
+            <li>앞에서 정한 것은 모름</li>
+          </ul>
+          <div class="res">
+            <span class="res-label">결과</span>
+            <p>확인 순서 없이 “완료했습니다”<br>저장 방식 · 화면은 AI가 다시 결정</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout key full"><b>같은 모델, 달랐던 건 작업 환경</b><span>모델이 받은 맥락 · 규칙 · 검증</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>하네스</h2>
+    <p class="lead">모델을 둘러싼 작업 환경</p>
+    <div class="body wide">
+      <div class="cite"><b>모델에 도구를 주고 모델이 볼 컨텍스트를 관리하는 층</b><span>“Claude Code is the layer around the model that provides the tools and manages the context the model sees. This surrounding layer is what the term agentic harness refers to.” · Claude Code 공식 문서</span></div>
+      <div class="cols split">
+        <div class="harness">
+          <span class="harness-label">클로드 코드에 들어 있는 하네스</span>
+          <div class="h-core">모델<small>Claude</small></div>
+          <div class="h-top chip">에이전트 루프</div>
+          <div class="h-left chip">내장 도구</div>
+          <div class="h-right chip">권한</div>
+          <div class="h-bottom chip">컨텍스트 관리</div>
+        </div>
+        <div class="card accent">
+          <div class="card-label">내가 더하는 하네스</div>
+          <div class="defs">
+            <dt>CLAUDE.md</dt><dd>매 세션 읽는 프로젝트 지침</dd>
+            <dt>Skills</dt><dd>재사용할 지식과 작업 절차</dd>
+            <dt>Hooks</dt><dd>정해진 시점에 자동 실행</dd>
+            <dt>MCP</dt><dd>외부 서비스와 도구 연결</dd>
+            <dt>Subagents</dt><dd>별도 컨텍스트의 보조 에이전트</dd>
+            <dt>Plugins</dt><dd>위 기능을 묶어 설치하는 패키지</dd>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>하네스만 바꾼 사례</h2>
+    <p class="lead">모델은 그대로 두고 하네스만 바꾼 결과</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card case">
+          <span class="tag">2026년 2월</span>
+          <h3><i class="ico square-terminal"></i>LangChain</h3>
+          <p class="vendor">코딩 에이전트 평가 · 모델 GPT-5.2-Codex</p>
+          <dl class="defs">
+            <dt>기본</dt><dd>52.8% · 상위 30위 밖</dd>
+            <dt class="hl">개선</dt><dd class="up">66.5% · 상위 5위</dd>
+          </dl>
+          <p class="ex end">시스템 프롬프트 · 도구 · 훅만 수정</p>
+        </div>
+        <div class="card case">
+          <span class="tag">2026년 3월</span>
+          <h3><i class="ico gamepad-2"></i>Anthropic</h3>
+          <p class="vendor">게임 제작 앱 · 모델 Opus 4.5</p>
+          <dl class="defs">
+            <dt>혼자</dt><dd>20분 · $9 · 게임 작동 안 함</dd>
+            <dt class="hl">분담</dt><dd class="up">6시간 · $200 · 플레이 가능</dd>
+          </dl>
+          <p class="ex end">같은 프롬프트 · 계획 · 생성 · 평가로 분담</p>
+        </div>
+        <div class="card case">
+          <span class="tag">2026년 10월</span>
+          <h3><i class="ico briefcase"></i>Google</h3>
+          <p class="vendor">사무 업무 평가 · 모델 GLM-5</p>
+          <dl class="defs">
+            <dt>기본</dt><dd>64.2점</dd>
+            <dt class="hl">개선</dt><dd class="up">75.7점</dd>
+            <dt class="dim">참고</dt><dd>Gemini 3.5 Flash 72.4점</dd>
+          </dl>
+          <p class="ex end">하네스를 고친 모델이 더 강한 모델을 앞섬</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>하네스 엔지니어링</h2>
+    <p class="lead">Mitchell Hashimoto (HashiCorp 공동 창업자) · 2026년 2월 5일 블로그 글</p>
+    <div class="body">
+      <table>
+        <tr>
+          <td>정의</td>
+          <td><span class="q-ko">“에이전트가 실수할 때마다, 다시는 그 실수를 하지 않도록 해결책을 만들어 둔다”</span><br><span class="q-en">…anytime you find an agent makes a mistake, you take the time to engineer a solution such that the agent never makes that mistake again.</span></td>
+        </tr>
+        <tr>
+          <td>방법 1</td>
+          <td><span class="q-ko">지침 파일(AGENTS.md) 고치기: “잘못된 행동마다 지침 한 줄, 거의 다 해결됨”</span><br><span class="q-en">Each line in that file is based on a bad agent behavior, and it almost completely resolved them all.</span></td>
+        </tr>
+        <tr>
+          <td>방법 2</td>
+          <td><span class="q-ko">직접 만든 도구: “스크린샷 찍기, 일부 테스트만 돌리기 같은 스크립트”</span><br><span class="q-en">Actual, programmed tools. For example, scripts to take screenshots, run filtered tests…</span></td>
+        </tr>
+        <tr>
+          <td>확산</td>
+          <td><span class="q-ko">같은 달 11일 OpenAI가 글 제목에 쓰며 널리 퍼짐</span><br><span class="q-en">Harness engineering: leveraging Codex in an agent-first world</span></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>CLAUDE.md</h2>
+    <p class="lead">세션을 시작할 때마다 읽는 프로젝트 지침 파일</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card">
+          <h3><i class="ico layers"></i>합쳐서 읽음</h3>
+          <p>여러 곳의 CLAUDE.md를<br>덮어쓰지 않고 모두 읽음</p>
+          <p class="ex end">서로 어긋나면 어느 쪽을 따를지 모름</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico refresh-cw"></i>압축 뒤에도 유지</h3>
+          <p><code>/compact</code> 뒤<br>파일에서 다시 읽음</p>
+          <p class="ex end">대화로만 한 당부는 요약되며 빠질 수 있음</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico circle-alert"></i>지시일 뿐 강제는 아님</h3>
+          <p>Claude가 읽고 판단하는<br>컨텍스트</p>
+          <p class="ex end">반드시 막아야 할 일은 Hooks로</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>CLAUDE.md를 두는 곳</h2>
+    <p class="lead">적용 범위에 따라 나뉘는 위치</p>
+    <div class="body">
+      <table class="fit">
+        <tr><th>위치</th><th>적용 범위</th></tr>
+        <tr><td><code>~/.claude/CLAUDE.md</code></td><td>내 모든 프로젝트</td></tr>
+        <tr><td><code>./CLAUDE.md</code></td><td>이 프로젝트 · 함께 만드는 사람 모두</td></tr>
+        <tr><td><code>./CLAUDE.local.md</code></td><td>이 프로젝트 · 나만</td></tr>
+        <tr><td><code>../CLAUDE.md</code></td><td>위 폴더 · 그 아래 모든 프로젝트</td></tr>
+        <tr><td><code>./src/CLAUDE.md</code></td><td>하위 폴더 · 그 폴더 파일을 다룰 때만</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>CLAUDE.md에 쓸 것</h2>
+    <p class="lead">코드만 보고는 알 수 없는 것</p>
+    <div class="body wide">
+      <div class="cols vs">
+        <div class="card green">
+          <h3><i class="ico circle-check"></i>쓸 것</h3>
+          <ul class="marks ok">
+            <li>작업을 확인하는 방법</li>
+            <li>코드에 남지 않은 결정과 그 이유</li>
+            <li>코드만 보면 잘못 따라 하기 쉬운 곳</li>
+            <li>두 번 이상 고쳐 준 것</li>
+          </ul>
+        </div>
+        <div class="card red">
+          <h3><i class="ico circle-minus"></i>뺄 것</h3>
+          <ul class="marks no">
+            <li>파일 구조 · 코드 설명</li>
+            <li>Claude가 이미 아는 관례 · 문법</li>
+            <li>이제 없는 파일을 가리키는 줄</li>
+            <li>서로 어긋나는 지침</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout full">모든 줄이 매 작업마다 Claude의 주의를 조금씩 씀 · <b>코드로 알 수 있는 줄은 빼고 짧게 유지</b></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>실제 프로젝트의 AGENTS.md</h2>
+    <p class="lead">게임 프로젝트 두 곳에서 고른 줄</p>
+    <div class="body wide">
+      <table class="excerpt">
+        <tr><th>쓸 것</th><th>실제 줄</th><th>프로젝트</th></tr>
+        <tr><td>작업을 확인하는 방법</td><td>“변경은 테스트를 더하지 않고 실행해서 확인한다. 캡처, CLI·로그 출력, 임시 스크립트로 본다.”</td><td>프로젝트A</td></tr>
+        <tr><td>결정과 그 이유</td><td>“게임 규칙과 계산은 <code>Core</code>에 두고 … 그래야 에디터 없이 테스트와 밸런스 시뮬레이션을 돌릴 수 있습니다.”</td><td>프로젝트A</td></tr>
+        <tr><td>잘못 따라 하기 쉬운 곳</td><td>“아이템 에셋은 구글 스프레드시트에서 가져온다. … 에셋에서 고쳐도 다음 가져오기 때 시트 값으로 되돌아간다.”</td><td>프로젝트B</td></tr>
+      </table>
+      <p class="note-line">AGENTS.md · 여러 코딩 에이전트가 함께 읽는 지침 파일, CLAUDE.md가 없으면 클로드 코드도 읽음</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>점심 메뉴 룰렛의 CLAUDE.md</h2>
+    <p class="lead">기본값 대신 남긴 내 기준</p>
+    <div class="body wide">
+      <div class="term md fit">
+        <div class="cap">CLAUDE.md</div>
+        <div class="h"># 점심 메뉴 룰렛</div>
+        <div>브라우저에서 index.html을 바로 열어 쓰는 웹앱</div>
+        <div class="gap"></div>
+        <div class="h">## 기술</div>
+        <div>- HTML · CSS · JavaScript만 사용. 설치나 빌드 없이 열려야 함</div>
+        <div>- 데이터는 localStorage에 저장. 새 기능의 데이터도 새로고침 뒤 남게</div>
+        <div class="h">## 디자인</div>
+        <div>- 새 화면도 기존 색 · 버튼 모양을 따름</div>
+        <div>- 휴대폰 너비에서도 가로 스크롤 없이</div>
+        <div class="h">## 예외 처리</div>
+        <div>- 빈 입력 · 중복 메뉴는 막고 화면에 이유를 표시</div>
+        <div class="h">## 확인 방법</div>
+        <div>- 작업이 끝나면 내가 브라우저에서 눌러 볼 순서를 번호로 알려줄 것</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>CLAUDE.md 작성 요령</h2>
+    <p class="lead">짧게 시작해 반복되는 실수마다 한 줄씩</p>
+    <div class="body wide">
+      <div class="habits">
+        <div class="habit">
+          <span class="n">1</span>
+          <div>
+            <h3>초안은 Claude에게<span class="tag accent">첫 작성</span></h3>
+            <p>Claude가 쓴 초안을 직접 읽으며 정리.<br>코드 설명은 빼고 앞으로 지킬 기준만 남긴다.</p>
+          </div>
+          <div class="eg"><code>/init</code> 코드를 분석해 초안 생성<br><span class="q">“디자인 · 저장 · 예외 처리 기준을 CLAUDE.md 초안으로 써줘”</span></div>
+        </div>
+        <div class="habit">
+          <span class="n">2</span>
+          <div>
+            <h3>두 번 고친 건 한 줄로<span class="tag accent">실수 기록</span></h3>
+            <p>같은 지적을 두 번 했다면 CLAUDE.md에 한 줄 추가.<br>다음 세션은 처음부터 그 기준을 알고 시작한다.</p>
+          </div>
+          <div class="eg">새 기능마다 저장을 빠뜨림<br>→ <span class="q">“새 기능의 데이터도 localStorage에 저장”</span></div>
+        </div>
+        <div class="habit">
+          <span class="n">3</span>
+          <div>
+            <h3>짧고 구체적으로<span class="tag accent">200줄 아래</span></h3>
+            <p>길수록 컨텍스트를 더 쓰고 덜 지킨다.<br>막연한 당부 대신 확인할 수 있는 문장으로 쓴다.</p>
+          </div>
+          <div class="eg"><span class="k s">✕</span>깔끔하고 보기 좋게<br><span class="k s">✓</span><span class="q">휴대폰 너비에서도 가로 스크롤 없이</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Skills</h2>
+    <p class="lead">필요할 때 꺼내 쓰는 절차를 파일 하나로</p>
+    <div class="body wide">
+      <div class="cols split-r">
+        <div class="term md">
+          <div class="cap path">.claude/skills/<b class="hl">wrap-up</b>/SKILL.md</div>
+          <div class="dim">---</div>
+          <div><span class="h">description:</span> 작업을 마무리하거나 세션을 끝내기 전에 진행 상황을 기록할 때</div>
+          <div class="dim">---</div>
+          <div class="gap"></div>
+          <div>1. 이번 세션에서 바꾼 기능과 파일을 요약한다</div>
+          <div>2. 남은 문제와 다음에 할 일을 적는다</div>
+          <div>3. 1과 2를 NOTES.md 맨 아래에 날짜와 함께 덧붙인다</div>
+        </div>
+        <ul class="marks dot">
+          <li>스킬 이름 <b class="hl">wrap-up</b>이 곧 명령<br><code>/wrap-up</code>으로 직접 실행</li>
+          <li><code>description</code>을 보고<br>Claude가 알아서 사용하기도 함</li>
+          <li>평소엔 설명만, 사용할 때 본문을 읽음<br>긴 절차는 CLAUDE.md 대신 여기에</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>실제 프로젝트의 스킬</h2>
+    <p class="lead">아이템 수치를 팀 스프레드시트에 반영하는 절차</p>
+    <div class="body wide">
+      <div class="cols split-r">
+        <div class="term md sm">
+          <div class="cap path">.claude/skills/<b class="hl">item-sheet</b>/SKILL.md</div>
+          <div class="dim">---</div>
+          <div><span class="h">description:</span> Write item asset changes that are already on origin/main to the team's Google item spreadsheet, or revert such a write …</div>
+          <div><span class="h">disable-model-invocation:</span> <b class="hl">true</b></div>
+          <div class="dim">---</div>
+          <div class="h"># 아이템 시트에 반영하기</div>
+          <div class="h">## 1. 작업 트리 확인</div>
+          <div>HEAD가 origin/main에 없으면 멈추고 보고합니다.</div>
+          <div class="h">## 2. base 정하기</div>
+          <div class="h">## 3. 미리보기</div>
+          <div><code>uv run Tools/item_sheet.py sync &lt;base&gt; HEAD --dry-run</code></div>
+          <div class="h">## 4. 쓰기</div>
+          <div>쓰기 도중 오류가 났으면 … 다시 실행하지 않습니다.</div>
+          <div class="h">## 되돌리기 · ## 보고</div>
+        </div>
+        <ul class="marks dot">
+          <li><code>disable-model-invocation</code><br>팀 시트에 쓰는 작업이라<br><code>/item-sheet</code>로만 실행</li>
+          <li>미리보기 → 쓰기 → 되돌리기<br>절차 전체를 한 파일에</li>
+          <li>멈출 곳까지 명시<br><span class="dim">“멈추고 보고합니다”</span></li>
+        </ul>
+      </div>
+      <p class="note-line">프로젝트B의 AGENTS.md에는 “시트에 반영할 값을 사용자에게 알린다” 한 줄 · 반영 절차는 스킬에</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Hooks</h2>
+    <p class="lead">정해진 시점마다 반드시 실행되는 명령</p>
+    <div class="body wide">
+      <div class="cols">
+        <div class="card">
+          <div class="card-label">CLAUDE.md · 요청</div>
+          <p>“<code>.env</code> 파일은 고치지 마”<br><span class="dim">Claude가 읽고 판단해서 따름</span></p>
+        </div>
+        <div class="card accent">
+          <div class="card-label">Hook · 강제</div>
+          <p><code>.env</code>를 고치려 하면 실행 전에 차단<br><span class="dim">Claude의 판단과 관계없이 실행</span></p>
+        </div>
+      </div>
+      <div class="cols c4">
+        <div class="card ev"><h3><code>PreToolUse</code></h3><p>도구 실행 전<br>막을 수 있음</p></div>
+        <div class="card ev"><h3><code>PostToolUse</code></h3><p>도구 실행 뒤<br>예: 고친 뒤 코드 검사</p></div>
+        <div class="card ev"><h3><code>Notification</code></h3><p>입력이 필요할 때<br>예: 알림 창</p></div>
+        <div class="card ev"><h3><code>Stop</code></h3><p>응답을 마칠 때<br>예: 마무리 검사</p></div>
+      </div>
+      <p class="note-line">설정은 <code>.claude/settings.json</code> · 확인은 <code>/hooks</code></p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>MCP</h2>
+    <p class="lead">클로드 코드 밖의 도구와 데이터 연결</p>
+    <div class="body wide">
+      <div class="cols split-r">
+        <div class="term sm">
+          <div class="cap">예시 화면 · 브라우저 연결 (Playwright MCP)</div>
+          <div><span class="dim">PS&gt;</span> claude mcp add playwright npx @playwright/mcp@latest</div>
+          <div><span class="dim">PS&gt;</span> claude</div>
+          <div class="gap"></div>
+          <div class="you">브라우저로 앱을 열어서 메뉴 추가부터 돌리기까지 직접 눌러 보고 확인해줘</div>
+        </div>
+        <ul class="marks dot">
+          <li>Model Context Protocol<br><span class="dim">AI와 외부 도구를 잇는 공개 표준</span></li>
+          <li>기본은 이 프로젝트에서 나만<br><span class="dim"><code>.mcp.json</code>으로 함께 쓰기</span></li>
+          <li>연결 상태는 <code>/mcp</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Subagents</h2>
+    <p class="lead">별도 컨텍스트에서 일하고 요약만 돌려주는 보조 에이전트</p>
+    <div class="body">
+      <div class="flow">
+        <div class="card">
+          <h3><i class="ico message-square"></i>메인 대화</h3>
+          <p>“서브에이전트로 저장 관련 코드를 찾아서 정리해줘”</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card accent">
+          <h3><i class="ico bot"></i>서브에이전트</h3>
+          <p>별도 컨텍스트에서<br>파일 읽기 · 검색</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card">
+          <h3><i class="ico message-square"></i>메인 대화</h3>
+          <p>요약만 받음</p>
+          <p class="ex">읽은 파일 내용은 쌓이지 않음<br>사용량은 함께 씀</p>
+        </div>
+      </div>
+      <p class="group-label">맡기기 좋은 일</p>
+      <div class="cols c3">
+        <div class="card ev"><h3><i class="ico square-terminal"></i>결과가 긴 일</h3><p>테스트 실행 · 로그 확인 뒤 실패만 요약</p></div>
+        <div class="card ev"><h3><i class="ico git-fork"></i>여러 부분 동시 조사</h3><p>서로 관련 없는 부분을 각각</p></div>
+        <div class="card ev"><h3><i class="ico user-check"></i>역할이 정해진 일</h3><p>코드 리뷰 전담처럼</p></div>
+      </div>
+      <p class="note-line">기본 제공 Explore · Plan · general-purpose는 Claude가 필요할 때 알아서 사용 · 직접 만들 때는 <code>.claude/agents/</code>에 Markdown 파일</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Plugins</h2>
+    <p class="lead">확장 기능을 묶어 한 번에 설치하는 패키지</p>
+    <div class="body">
+      <p class="group-label">플러그인 하나에 담기는 것</p>
+      <div class="cols c4">
+        <div class="card ev"><h3><i class="ico book-open"></i>Skills</h3><p>절차와 참고 자료</p></div>
+        <div class="card ev"><h3><i class="ico bot"></i>Subagents</h3><p>보조 에이전트</p></div>
+        <div class="card ev"><h3><i class="ico zap"></i>Hooks</h3><p>자동 실행 명령</p></div>
+        <div class="card ev"><h3><i class="ico plug"></i>MCP</h3><p>외부 도구 연결</p></div>
+      </div>
+      <p class="group-label">예시 · 스킬을 만들고 시험하는 공식 플러그인 skill-creator</p>
+      <div class="term sm">
+        <div class="you">/plugin install skill-creator@claude-plugins-official</div>
+        <div class="you">skill-creator로 이 프로젝트에 작업 마무리를 기록하는 wrap-up 스킬 만들어줘</div>
+      </div>
+      <p class="note-line">플러그인 스킬은 <code>/skill-creator:skill-creator</code>처럼 플러그인 이름이 앞에 붙음</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>확장 기능 정리</h2>
+    <p class="lead">일의 성격에 따라 고르는 확장 기능</p>
+    <div class="body">
+      <table>
+        <tr><th style="width:230px">확장 기능</th><th>용도</th><th>내 앱이라면</th></tr>
+        <tr><td><i class="ico file-text"></i>CLAUDE.md</td><td>Claude가 늘 알아야 할 기준</td><td>디자인 · 저장 방식 · 확인 방법</td></tr>
+        <tr><td><i class="ico book-open"></i>Skills</td><td>가끔 필요한 절차와 참고 자료</td><td>작업 마무리 기록 <code>/wrap-up</code></td></tr>
+        <tr><td><i class="ico zap"></i>Hooks</td><td>매번 똑같이, 판단 없이 실행할 일</td><td>입력이 필요할 때 알림 창</td></tr>
+        <tr><td><i class="ico plug"></i>MCP</td><td>클로드 코드 밖의 도구 · 데이터</td><td>브라우저로 앱을 열어 직접 확인</td></tr>
+        <tr><td><i class="ico bot"></i>Subagents</td><td>따로 맡겨 요약만 받을 일</td><td>저장 관련 코드 조사</td></tr>
+        <tr><td><i class="ico package"></i>Plugins</td><td>여러 확장 기능을 한 번에 설치</td><td>공식 플러그인 skill-creator</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>하네스 실습</h2>
+    <p class="lead">내 앱에 기준을 남기고 이어 만들기</p>
+    <div class="body wide">
+      <div class="flow">
+        <div class="card">
+          <span class="tag">1</span>
+          <h3>CLAUDE.md 쓰기</h3>
+          <p>초안은 Claude에게<br>지킬 기준만 남기기</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card accent">
+          <span class="tag accent">2</span>
+          <h3>앱 이어 만들기</h3>
+          <p>새 세션에서<br>다음 기능 요청</p>
+        </div>
+        <div class="arrow">⇄</div>
+        <div class="card accent">
+          <span class="tag accent">3</span>
+          <h3>기준 점검</h3>
+          <p>지켜졌는지 확인<br>어긋나면 한 줄 추가</p>
+          <p class="ex end">2와 3을 기능마다 반복</p>
+        </div>
+      </div>
+      <p class="note-line">더 해 보기 (선택) · Skill · Hook · MCP 중 하나를 내 앱에 적용</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>기준 점검</h2>
+    <p class="lead">새 기능마다 CLAUDE.md의 기준 확인</p>
+    <div class="body wide">
+      <div class="cols split-r">
+        <div class="term sm">
+          <div class="cap">예시 화면 · 새 세션에서 다음 기능</div>
+          <div><span class="dim">PS C:\workspace\lunch-roulette&gt;</span> claude</div>
+          <div class="you">자주 먹는 메뉴를 즐겨찾기로 표시하는 기능을 추가해줘</div>
+          <div class="tool">Edit(index.html)</div>
+          <div class="out">즐겨찾기 버튼 · localStorage 저장 추가</div>
+          <div class="ai">추가했습니다. 이 순서로 눌러 보세요.</div>
+          <div class="opt">1. 메뉴 옆 ☆ 버튼 누르기</div>
+          <div class="opt">2. 새로고침 뒤 ★가 남았는지 보기</div>
+          <div class="opt">3. 휴대폰 너비에서도 버튼이 보이는지 보기</div>
+        </div>
+        <div class="card">
+          <div class="card-label">점검 순서</div>
+          <ul class="marks ok">
+            <li>CLAUDE.md의 기준을 따랐는지</li>
+            <li>어긋난 곳은 바로 고쳐 달라고</li>
+            <li>두 번 고쳐 준 것은 CLAUDE.md에 한 줄</li>
+          </ul>
+          <p class="ex end">확인 순서가 번호로 왔다면 '확인 방법'이 지켜진 것</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="../assets/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. 발표 및 Q&amp;A · 바이브 코딩 특강</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+
+<!-- ===== 챕터 페이지 ===== -->
+<main class="page">
+  <nav class="crumbs"><a href="../index.html">← 강의 홈</a><span>/</span><span>Chapter 4</span></nav>
+
+  <header class="page-head">
+    <span class="eyebrow">Chapter 4</span>
+    <h1>발표 및 Q&amp;A</h1>
+    <p class="sub">내가 만든 앱을 한 사람씩 소개하고, 오늘 배운 것을 정리합니다.</p>
+    <div class="meta"><span>슬라이드 <b data-slide-count></b>장</span><span>약 <b>1시간</b></span><span>발표 + 정리</span></div>
+    <div class="actions"><a class="btn" href="#1">▶ 슬라이드 시작</a></div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">슬라이드 <small>카드를 누르면 그 슬라이드부터 · ←/→ 이동 · Esc 목록 · F 전체 화면</small></h2>
+    <div class="slide-grid" data-slide-grid></div>
+  </section>
+
+  <nav class="pager">
+    <a href="ch3-harness.html"><span class="dir">← 이전 챕터</span><span class="to">Chapter 3 · 하네스 엔지니어링 기초</span></a>
+    <a class="next" href="../index.html"><span class="dir">강의 홈 →</span><span class="to">전체 챕터 보기</span></a>
+  </nav>
+</main>
+
+<!-- ===== 슬라이드 ===== -->
+<div class="deck" data-title="Chapter 4">
+
+  <section class="slide cover" data-title="발표 및 Q&amp;A">
+    <div class="kicker">Chapter 4</div>
+    <h1>발표 및 Q&amp;A</h1>
+  </section>
+
+  <section class="slide">
+    <h2>내가 만든 앱 발표</h2>
+    <p class="lead">앱 폴더를 올리고 한 사람씩 소개</p>
+    <div class="body">
+      <div class="callout teal">올리는 주소 <b>loonacia.github.io/swu-ai-lecture/showcase/</b></div>
+      <div class="cols">
+        <div class="card accent">
+          <h3><i class="ico cloud"></i>앱 올리기</h3>
+          <ol class="steps">
+            <li><span>브라우저에서 위 주소 열기</span></li>
+            <li><span>이름 · 수업 코드 입력</span></li>
+            <li><span><code>C:\workspace</code>의 내 앱 폴더 끌어다 놓기</span></li>
+            <li><span>미리 보기로 확인 뒤 올리기</span></li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3><i class="ico mic"></i>발표</h3>
+          <ul class="marks dot">
+            <li>추첨 순서대로 강의용 컴퓨터에서 실행</li>
+            <li>정해진 틀 없이 자유롭게 소개</li>
+            <li>내 PC에 저장한 데이터는 비어 있음<br>발표하며 직접 입력</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note-line">수업 코드는 발표 화면에 표시 · 앱을 고쳤다면 폴더를 다시 골라 다시 올리기</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>오늘 배운 것</h2>
+    <p class="lead">Chapter 1~3 핵심 정리</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card accent">
+          <p class="card-label">Chapter 1</p>
+          <h3><i class="ico square-terminal"></i>클로드 코드</h3>
+          <ul class="marks dot">
+            <li>에이전트 루프<br>수집 → 수행 → 검증</li>
+            <li>한 세션 한 작업<br><code>/clear</code> · <code>/compact</code></li>
+            <li>구체적인 프롬프트 · 검증 수단</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <p class="card-label">Chapter 2</p>
+          <h3><i class="ico message-square"></i>바이브 코딩</h3>
+          <ul class="marks dot">
+            <li>프롬프트에 없는 건<br>AI의 기본값</li>
+            <li>만들 것과 미룰 것 나누기</li>
+            <li>기능은 하나씩<br>직접 눌러 보며 확인</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <p class="card-label">Chapter 3</p>
+          <h3><i class="ico file-pen"></i>하네스 엔지니어링</h3>
+          <ul class="marks dot">
+            <li>지킬 기준은 CLAUDE.md에</li>
+            <li>어긋날 때마다 한 줄 추가</li>
+            <li>일의 성격에 맞는 확장 기능<br>Skills · Hooks · MCP</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">도구가 바뀌어도 그대로인 것: <b>구체적인 프롬프트 · 검증 · 컨텍스트 관리</b></div>
+    </div>
+  </section>
+
+  <section class="slide cover" data-title="Q&amp;A">
+    <h1>Q&amp;A</h1>
+  </section>
+
+  <section class="slide">
+    <h2>공용 PC 정리</h2>
+    <p class="lead">수업 뒤 내 계정과 파일 정리</p>
+    <div class="body wide">
+      <div class="flow four">
+        <div class="card">
+          <span class="tag">1</span>
+          <h3>앱 폴더 챙기기</h3>
+          <p><code>C:\workspace</code>의<br>내 앱 폴더</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card accent">
+          <span class="tag accent">2</span>
+          <h3><code>/logout</code></h3>
+          <p>클로드 코드에서<br>계정 로그아웃</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card accent">
+          <span class="tag accent">3</span>
+          <h3>claude.ai 로그아웃</h3>
+          <p>첫 실행 때<br>로그인한 브라우저</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card">
+          <span class="tag">4</span>
+          <h3>창 닫기</h3>
+          <p>VS Code · 브라우저</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="../assets/deck.js"></script>
+</body>
+</html>

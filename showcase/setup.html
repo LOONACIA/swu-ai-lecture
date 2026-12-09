@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>발표 앱 설정</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="icon.svg">
+<script type="module" src="js/setup.js"></script>
+</head>
+<body>
+<main class="page">
+
+  <header class="head">
+    <span class="eyebrow">강사용</span>
+    <h1>발표 앱 설정 만들기</h1>
+    <p class="sub">GitHub 토큰을 수업 코드로 잠가서 <code>config.json</code>을 만들어요. 토큰은 이 브라우저 안에서만 쓰이고, GitHub API 말고는 어디에도 보내지 않아요.</p>
+  </header>
+
+  <form id="form" class="stack" novalidate>
+    <section class="card">
+      <h2><span class="num">1</span> 저장용 저장소</h2>
+      <p class="hint" style="margin:0 0 14px">학생 앱이 올라갈 <b>비공개</b> 저장소예요. 만들 때 <b>Add a README file</b>을 켜 주세요. 빈 저장소에는 올릴 수 없어요.</p>
+      <div class="fields">
+        <label class="field"><span>GitHub 사용자 이름</span><input id="owner" autocomplete="off" spellcheck="false" placeholder="예: my-github-id"></label>
+        <label class="field"><span>저장소 이름</span><input id="repo" autocomplete="off" spellcheck="false" placeholder="예: showcase-data"></label>
+      </div>
+      <details style="margin-top:14px">
+        <summary>고급</summary>
+        <label class="field" style="margin-top:10px"><span>API 주소</span><input id="api" autocomplete="off" spellcheck="false" value="https://api.github.com"></label>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> 토큰</h2>
+      <ol class="steps">
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained 토큰 만들기</a>를 엽니다.</li>
+        <li><b>Expiration</b>: Custom → 수업 다음 날</li>
+        <li><b>Repository access</b>: Only select repositories → 저장용 저장소 하나만</li>
+        <li><b>Permissions</b>: Contents → <b>Read and write</b> (나머지는 그대로)</li>
+      </ol>
+      <label class="field"><span>토큰</span><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <div class="actions" style="justify-content:flex-start;margin-top:14px">
+        <button type="button" id="check" class="btn ghost small">저장소 점검</button>
+      </div>
+      <ul id="checks" class="checks" hidden></ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span> 수업 코드와 제목</h2>
+      <div class="fields">
+        <label class="field"><span>수업 코드 <em>학생이 입력</em></span>
+          <span class="inline"><input id="code" class="mono upper" autocomplete="off" spellcheck="false" maxlength="16"><button type="button" id="gen" class="btn ghost small">새로 만들기</button></span>
+        </label>
+        <label class="field"><span>화면 제목</span><input id="title" autocomplete="off" value="바이브 코딩 특강 발표"></label>
+      </div>
+      <p class="hint">코드가 짧을수록 입력은 쉽지만 풀리기도 쉬워요. 6자 이상을 권하고, 진짜 안전장치는 토큰의 범위와 만료예요.</p>
+    </section>
+
+    <div class="actions">
+      <button type="submit" id="make" class="btn">config.json 만들기</button>
+    </div>
+    <div id="status" class="status" hidden></div>
+
+    <section id="out" class="card" hidden>
+      <h2><span class="num">4</span> 앱 저장소에 넣기</h2>
+      <textarea id="json" rows="12" readonly></textarea>
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        <button type="button" id="download" class="btn small">config.json 내려받기</button>
+        <button type="button" id="copy" class="btn ghost small">복사</button>
+      </div>
+      <ol class="steps" style="margin-top:16px">
+        <li>이 파일을 강의자료 저장소의 <code>showcase/</code> 폴더(<code>present.html</code> 옆)에 <code>config.json</code>으로 넣고 커밋합니다.</li>
+        <li>GitHub Pages가 다시 배포되면(1~2분) 학생 주소에서 수업 코드로 시험 삼아 올려 봅니다.</li>
+        <li>수업 코드는 수업 시작 때 칠판이나 발표 화면에 보여 줍니다.</li>
+      </ol>
+    </section>
+  </form>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. 바이브 코딩 · 바이브 코딩 특강</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+
+<!-- ===== 챕터 페이지 ===== -->
+<main class="page">
+  <nav class="crumbs"><a href="../index.html">← 강의 홈</a><span>/</span><span>Chapter 2</span></nav>
+
+  <header class="page-head">
+    <span class="eyebrow">Chapter 2</span>
+    <h1>바이브 코딩</h1>
+    <p class="sub">바이브 코딩이 무엇이고 AI가 무엇을 대신 정하는지 살펴본 뒤, 주제 하나를 골라 나만의 웹앱을 만듭니다.</p>
+    <div class="meta"><span>슬라이드 <b data-slide-count></b>장</span><span>약 <b>1시간 45분</b></span><span>강의 + 실습</span></div>
+    <div class="actions"><a class="btn" href="#1">▶ 슬라이드 시작</a><a class="btn ghost" href="#topics">실습 주제</a></div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">슬라이드 <small>카드를 누르면 그 슬라이드부터 · ←/→ 이동 · Esc 목록 · F 전체 화면</small></h2>
+    <div class="slide-grid" data-slide-grid></div>
+  </section>
+
+  <section class="section" id="topics">
+    <h2 class="section-title">실습 주제</h2>
+    <div class="prose">
+      <p>주제 하나를 골라 핵심 기능부터 만듭니다. 모두 브라우저에서 파일을 바로 열어 확인하는 웹앱입니다. 핵심 기능이 끝나면 써 보며 기능을 하나씩 더합니다. 무엇을 더할지 떠오르지 않을 때는 주제마다 적어 둔 ‘더해 볼 만한 기능’을 참고합니다. 꼭 해야 하는 과제는 아닙니다. 예상 난이도는 ★ 개수로 적었고, ★★★가 가장 어렵습니다.</p>
+
+      <h3>학점 계산기</h3>
+      <ul>
+        <li><b>예상 난이도:</b> ★</li>
+        <li><b>핵심 기능:</b> 과목별 학점과 성적을 입력하면 평균 평점을 계산합니다.</li>
+        <li><b>더해 볼 만한 기능:</b> 빈칸 · 범위 밖 숫자 같은 잘못된 입력 막기 · 학기별 저장과 전체 평점 · 목표 평점에 필요한 다음 학기 평균 계산</li>
+      </ul>
+
+      <h3>약 먹었는지 확인</h3>
+      <ul>
+        <li><b>예상 난이도:</b> ★★</li>
+        <li><b>핵심 기능:</b> 오늘 약을 먹었는지 체크하고, 새로고침해도 기록이 남게 합니다.</li>
+        <li><b>더해 볼 만한 기능:</b> 약 여러 개 등록(아침 · 점심 · 저녁) · 지난 기록을 달력으로 보기 · 연속으로 챙겨 먹은 날 수 표시</li>
+      </ul>
+
+      <h3>점심 메뉴 룰렛</h3>
+      <ul>
+        <li><b>예상 난이도:</b> ★★</li>
+        <li><b>핵심 기능:</b> 메뉴 목록에서 무작위로 하나를 뽑습니다.</li>
+        <li><b>더해 볼 만한 기능:</b> 메뉴 추가 · 삭제와 저장 · 돌아가는 룰렛 애니메이션 · 최근에 먹은 메뉴 제외</li>
+      </ul>
+
+      <h3>뽀모도로 공부 타이머</h3>
+      <ul>
+        <li><b>예상 난이도:</b> ★★</li>
+        <li><b>핵심 기능:</b> 25분 공부와 5분 휴식을 번갈아 재는 타이머를 시작 · 멈춤 · 초기화합니다.</li>
+        <li><b>더해 볼 만한 기능:</b> 끝날 때 알림음 · 오늘 완료한 횟수 기록 · 공부 · 휴식 시간 직접 설정</li>
+      </ul>
+
+      <h3>할 일 칸반 보드</h3>
+      <ul>
+        <li><b>예상 난이도:</b> ★★</li>
+        <li><b>핵심 기능:</b> ‘할 일 · 하는 중 · 끝’ 세 칸에 카드를 추가하고 옆 칸으로 옮깁니다.</li>
+        <li><b>더해 볼 만한 기능:</b> 끌어서 옮기기 · 마감일이 가까우면 색으로 표시 · 새로고침해도 남게 저장</li>
+      </ul>
+
+      <h3>미로 탈출 게임</h3>
+      <ul>
+        <li><b>예상 난이도:</b> ★★★</li>
+        <li><b>핵심 기능:</b> 방향키로 말을 움직여 미로의 출구까지 갑니다.</li>
+        <li><b>더해 볼 만한 기능:</b> 탈출 시간 기록 · 단계별로 바뀌는 미로 · 벽에 닿으면 처음 자리로</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="ch1-claude-code.html"><span class="dir">← 이전 챕터</span><span class="to">Chapter 1 · 클로드 코드 이해하기</span></a>
+    <a class="next" href="ch3-harness.html"><span class="dir">다음 챕터 →</span><span class="to">Chapter 3 · 하네스 엔지니어링 기초</span></a>
+  </nav>
+</main>
+
+<!-- ===== 슬라이드 ===== -->
+<div class="deck" data-title="Chapter 2">
+
+  <section class="slide cover" data-title="바이브 코딩">
+    <div class="kicker">Chapter 2</div>
+    <h1>바이브 코딩</h1>
+  </section>
+
+  <section class="slide">
+    <h2>‘바이브 코딩’이라는 말</h2>
+    <p class="lead">Andrej Karpathy (OpenAI 창립 멤버) · 2025년 2월 2일 X에 올린 글</p>
+    <div class="body">
+      <table>
+        <tr>
+          <td>정의</td>
+          <td><span style="font-size:26px;color:var(--text);font-weight:700">“코드가 있다는 사실조차 잊는다”</span><br><span class="dim" style="font-size:17px;font-style:italic">…and forget that the code even exists.</span></td>
+        </tr>
+        <tr>
+          <td>범위</td>
+          <td><span style="font-size:26px;color:var(--text);font-weight:700">“주말에 만들고 버릴 프로젝트라면 나쁘지 않다”</span><br><span class="dim" style="font-size:17px;font-style:italic">It's not too bad for throwaway weekend projects…</span></td>
+        </tr>
+        <tr>
+          <td>본인 평가</td>
+          <td><span style="font-size:26px;color:var(--text);font-weight:700">“사실 코딩이 아니다. 보고, 말하고, 실행하고, 복붙한다. 그러면 대체로 돌아간다”</span><br><span class="dim" style="font-size:17px;font-style:italic">…it's not really coding - I just see stuff, say stuff, run stuff, and copy paste stuff, and it mostly works.</span></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Karpathy의 작업 방식</h2>
+    <p class="lead">같은 글에 직접 적은 여섯 가지 습관</p>
+    <div class="body wide">
+      <div class="cols ext tight">
+        <div class="card">
+          <h3><i class="ico mic"></i>음성으로 지시</h3>
+          <p>SuperWhisper로 말하고<br>키보드는 거의 안 씀</p>
+          <p class="ex">“I barely even touch the keyboard”</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico message-square"></i>사소한 수정도 말로</h3>
+          <p>‘사이드바 여백 절반으로’<br>같은 것까지 요청</p>
+          <p class="ex">“I'm too lazy to find it”</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico circle-check"></i>항상 Accept All</h3>
+          <p>변경 내용(diff)은<br>읽지 않고 모두 수락</p>
+          <p class="ex">“I don't read the diffs anymore”</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico clipboard"></i>에러는 그대로 붙여넣기</h3>
+          <p>설명 없이<br>에러 메시지만 전달</p>
+          <p class="ex">“copy paste them in with no comment”</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico refresh-cw"></i>안 고쳐지면 우회</h3>
+          <p>피해 가거나, 사라질 때까지<br>아무 변경이나 요청</p>
+          <p class="ex">“I just work around it”</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico brain"></i>코드를 이해하려 하지 않음</h3>
+          <p>이해 범위를 넘어 자라도<br>다시 읽지 않음</p>
+          <p class="ex">“grows beyond my usual comprehension”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>바이브 코딩에 대한 흔한 오해</h2>
+    <p class="lead">Karpathy의 글에 비춰 본 세 가지</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card red">
+          <span class="tag">오해 1</span>
+          <h3>“AI로 짠 코드는<br>전부 바이브 코딩”</h3>
+          <ul class="marks ok"><li>코드를 읽지 않는 게<br>Karpathy식 정의의 핵심</li></ul>
+          <p class="ex end">코드를 읽고 검토하면<br>에이전틱 엔지니어링</p>
+        </div>
+        <div class="card red">
+          <span class="tag">오해 2</span>
+          <h3>“바이브 코딩은<br>나쁜 습관”</h3>
+          <ul class="marks ok"><li>빠른 프로토타이핑처럼<br>효과적인 상황이 분명히 있음</li></ul>
+          <p class="ex end">상황에 따라 다르게 접근</p>
+        </div>
+        <div class="card red">
+          <span class="tag">오해 3</span>
+          <h3>“바이브 코딩이면<br>개발 지식은 불필요”</h3>
+          <ul class="marks ok"><li>깊은 기술 이해가<br>오히려 더 큰 차이를 만듦</li></ul>
+          <p class="ex end">“deep technical expertise may be even more of a multiplier”<br>Karpathy, 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>바이브 코딩에서 사람이 내려놓는 것</h2>
+    <p class="lead">AI에게 넘어가는 결정과 확인</p>
+    <div class="body">
+      <div class="cols c3">
+        <div class="card">
+          <h3><i class="ico message-square"></i>전달</h3>
+          <p>원하는 결과만<br>말로 전달</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico bot"></i>결정</h3>
+          <p>나머지 결정은<br>AI에게</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico circle-play"></i>수락</h3>
+          <p>동작하면<br>그대로 수락</p>
+        </div>
+      </div>
+      <div class="callout">속도는 빠르지만, 프롬프트에 없는 부분은 <b>AI의 기본값</b>으로 채워짐</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>바이브 코딩이 잘 맞는 네 가지 상황</h2>
+    <p class="lead">결과가 바로 보이고, 잘못돼도 피해가 작은 일</p>
+    <div class="body wide">
+      <div class="cols quad">
+        <div class="card">
+          <span class="tag accent">시나리오 01</span>
+          <h3><i class="ico lightbulb"></i>프로토타이핑</h3>
+          <p>기획 단계의 아이디어를 동작하는 화면으로</p>
+          <p class="ex end">코드 품질보다 ‘되는지’ 확인이 목적</p>
+        </div>
+        <div class="card">
+          <span class="tag accent">시나리오 02</span>
+          <h3><i class="ico wrench"></i>혼자 · 팀 안에서 쓰는 도구</h3>
+          <p>반복 업무 자동화, 슬랙 봇, 팀 일정 대시보드</p>
+          <p class="ex end">사용자가 적고, 망가져도 바로 고침</p>
+        </div>
+        <div class="card">
+          <span class="tag accent">시나리오 03</span>
+          <h3><i class="ico zap"></i>한 번 쓰고 버릴 작업</h3>
+          <p>파일 수백 개 이름 바꾸기, 데이터 형식 변환</p>
+          <p class="ex end">결과만 맞으면 되고 다시 볼 일 없음</p>
+        </div>
+        <div class="card">
+          <span class="tag accent">시나리오 04</span>
+          <h3><i class="ico book-open"></i>새 기술 맛보기</h3>
+          <p>처음 쓰는 라이브러리 · API를 동작하는 예제로</p>
+          <p class="ex end">문서를 읽기 전에 먼저 돌려 보며 감 잡기</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>바이브 코딩이 통하는 범위</h2>
+    <p class="lead">프로젝트의 쓰임새에 따라 달라지는 범위</p>
+    <div class="body">
+      <div class="spectrum">
+        <div class="spectrum-ends">
+          <div class="left"><b>순수 바이브 코딩</b><p>코드는 보지 않고 결과만 확인</p></div>
+          <div class="right"><b>에이전틱 엔지니어링</b><p>코드 이해 · 검증 · 책임</p></div>
+        </div>
+        <div class="spectrum-bar"><i style="left:12%"></i><i style="left:50%"></i><i style="left:88%"></i></div>
+        <div class="spectrum-points">
+          <span style="left:12%">주말 장난감 프로젝트</span>
+          <span style="left:50%">수업 과제 · 동아리 프로젝트</span>
+          <span style="left:88%">실제 서비스</span>
+        </div>
+      </div>
+      <div class="callout">오른쪽으로 갈수록 <b>직접 정해야 할 기준</b>이 늘어남</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>단순 바이브 코딩과 전략적 바이브 코딩</h2>
+    <p class="lead">코드를 읽지 않는 건 같아도 프롬프트와 진행 방식에서 갈리는 결과</p>
+    <div class="body wide">
+      <div class="cols vs">
+        <div class="card red">
+          <h3><i class="ico message-square"></i>단순 바이브 코딩</h3>
+          <ul class="marks no">
+            <li>“할 일 앱 만들어줘” 한 줄 프롬프트</li>
+            <li>디자인 · 저장 · 예외 처리는 모두 AI의 기본값</li>
+            <li>처음부터 모든 기능을 한 번에 요청</li>
+            <li>안 되면 → 아무 변경이나 요청 → 또 다른 문제</li>
+            <li>실패한 시도가 대화에 계속 쌓임</li>
+          </ul>
+          <div class="res">
+            <span class="res-label">결과</span>
+            <p>예상과 다른 첫 버전 · 고칠수록 꼬이는 앱<br>어디서 틀어졌는지 모름</p>
+          </div>
+        </div>
+        <div class="card green">
+          <h3><i class="ico list"></i>전략적 바이브 코딩</h3>
+          <ul class="marks ok">
+            <li>기술 · 저장 방식 · 화면을 먼저 정해 요청</li>
+            <li>핵심 기능만 담은 첫 버전(MVP)부터</li>
+            <li>직접 써 본 뒤 필요한 기능을 하나씩 추가</li>
+            <li>안 되면 → 원인 분석 → 방향 수정 → 재시도</li>
+            <li>컨텍스트 관리로 답변 품질 유지</li>
+          </ul>
+          <div class="res">
+            <span class="res-label">결과</span>
+            <p>의도에 가까운 첫 버전 · 확인된 기능만 쌓이는 앱<br>문제가 생긴 기능을 바로 파악</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>전략적 바이브 코딩의 습관</h2>
+    <p class="lead">코드를 읽지 않고도 앱의 완성도를 높이는 세 가지</p>
+    <div class="body wide">
+      <div class="habits">
+        <div class="habit">
+          <span class="n">1</span>
+          <div>
+            <h3>만들 것과 미룰 것 나누기<span class="tag accent">2~3분</span></h3>
+            <p>첫 프롬프트 전에 핵심 기능과 나중 기능을 나눠 정리.<br>첫 버전을 작게 잡아 빨리 확인하고 고친다.</p>
+          </div>
+          <div class="eg">
+            <span class="k">지금 만들 것</span>메뉴 추가 · 삭제, 목록 저장, 돌리기<br>
+            <span class="k">나중에 할 것</span>애니메이션, 최근 먹은 메뉴 제외
+          </div>
+        </div>
+        <div class="habit">
+          <span class="n">2</span>
+          <div>
+            <h3>기능은 한 번에 하나씩<span class="tag accent">기능 단위</span></h3>
+            <p>첫 버전 뒤에는 한 프롬프트에 기능 하나만 추가.<br>문제가 생기면 어느 기능 때문인지 바로 찾는다.</p>
+          </div>
+          <div class="eg">
+            <span class="k s">1단계</span>첫 버전 → 눌러 보기 → OK<br>
+            <span class="k s">2단계</span>애니메이션 추가 → 눌러 보기 → OK<br>
+            <span class="k s">3단계</span>최근 먹은 메뉴 제외 → 눌러 보기 → OK
+          </div>
+        </div>
+        <div class="habit">
+          <span class="n">3</span>
+          <div>
+            <h3>직접 눌러 보고 피드백<span class="tag accent">실제 동작</span></h3>
+            <p>기능이 끝날 때마다 직접 눌러 보고,<br>본 것을 기준으로 다음 프롬프트를 쓴다.</p>
+          </div>
+          <div class="eg">
+            <span class="q">“다 만들면 내가 눌러 볼 확인 순서를 알려줘”</span><br>
+            → 받은 순서대로 브라우저에서 눌러 보기<br>
+            → <span class="q">“돌리기는 되는데 새로고침하면 메뉴가 사라져. 남게 해줘”</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>오늘의 실습</h2>
+    <p class="lead">주제 하나를 골라 나만의 웹앱 만들기</p>
+    <div class="body wide">
+      <div class="flow four">
+        <div class="card">
+          <span class="tag">1</span>
+          <h3>주제 고르기</h3>
+          <p>6개 중 하나<br>난이도를 보고 선택</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card">
+          <span class="tag">2</span>
+          <h3>첫 버전</h3>
+          <p>핵심 기능만 요청<br>미룰 기능은 메모</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card accent">
+          <span class="tag accent">3</span>
+          <h3>눌러 보고 피드백</h3>
+          <p>직접 눌러 보고<br>본 것으로 다음 프롬프트</p>
+        </div>
+        <div class="arrow">⇄</div>
+        <div class="card accent">
+          <span class="tag accent">4</span>
+          <h3>기능 하나 추가</h3>
+          <p>미뤄 둔 기능부터<br>한 번에 하나씩</p>
+        </div>
+        <div class="loop"><span>3 ↔ 4 반복</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>안전 수칙</h2>
+    <p class="lead">실습 전에 확인할 세 가지</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card">
+          <h3><i class="ico shield-check"></i>권한 창 확인</h3>
+          <p>승인 전에 한 번 더 볼 것</p>
+          <ul class="marks dot pc">
+            <li>모르는 명령</li>
+            <li>작업 폴더 밖의 파일</li>
+            <li>파일 삭제</li>
+          </ul>
+          <p class="ex end">모르면 거절하고 무슨 명령인지 질문</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico lock"></i>비밀정보 제외</h3>
+          <p>비밀번호 · API 키 · 개인정보는<br>프롬프트와 파일에 넣지 않기</p>
+          <p class="ex end">프롬프트는 Anthropic 서버로 전송</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico undo-2"></i>망가지면 되감기</h3>
+          <p><kbd>Esc</kbd> <kbd>Esc</kbd> 또는 <code>/rewind</code>로<br>프롬프트 전 상태로 되돌리기</p>
+          <p class="ex end">명령으로만 바꾼 파일은 되돌릴 수 없음</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>실습 시작하기</h2>
+    <p class="lead"><code>C:\workspace</code> 아래 내 앱 폴더에서 시작</p>
+    <div class="body">
+      <div class="cols split">
+        <ol class="steps">
+          <li><span>내 앱 폴더 생성 후 이동<br><span class="dim">영문 · 띄어쓰기 없는 이름</span></span></li>
+          <li><span><code>claude</code> 실행<br><span class="dim">처음이면 로그인 · 폴더 신뢰 확인</span></span></li>
+          <li><span>핵심 기능만 담아 첫 프롬프트</span></li>
+          <li><span>브라우저로 열어 확인 · 고친 뒤 <kbd>F5</kbd><br><span class="dim">파일 탐색기에서 HTML 파일 더블클릭</span></span></li>
+        </ol>
+        <div class="term">
+          <div class="cap">예시 화면 · 점심 메뉴 룰렛</div>
+          <div><span class="dim">PS C:\workspace&gt;</span> mkdir lunch-roulette</div>
+          <div><span class="dim">PS C:\workspace&gt;</span> cd lunch-roulette</div>
+          <div><span class="dim">PS C:\workspace\lunch-roulette&gt;</span> claude</div>
+          <div class="gap"></div>
+          <div class="you">점심 메뉴 룰렛 웹앱을 만들어줘. 핵심 기능만 먼저, 브라우저에서 파일을 바로 열어 확인할 수 있게.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>실습 주제</h2>
+    <p class="lead">하나를 골라 브라우저에서 바로 여는 웹앱으로</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card">
+          <h3><i class="ico calculator"></i>학점 계산기</h3>
+          <p>과목별 학점 · 성적으로 평균 평점</p>
+          <p class="add">입력 검사 · 목표 평점 계산</p>
+          <p class="ex end">예상 난이도 <span class="stars">★</span></p>
+        </div>
+        <div class="card">
+          <h3><i class="ico pill"></i>약 먹었는지 확인</h3>
+          <p>오늘 먹은 약 체크와 기록 유지</p>
+          <p class="add">약 여러 개 · 달력으로 기록 보기</p>
+          <p class="ex end">예상 난이도 <span class="stars">★★</span></p>
+        </div>
+        <div class="card">
+          <h3><i class="ico utensils"></i>점심 메뉴 룰렛</h3>
+          <p>메뉴 목록에서 무작위로 하나</p>
+          <p class="add">애니메이션 · 최근 먹은 메뉴 제외</p>
+          <p class="ex end">예상 난이도 <span class="stars">★★</span></p>
+        </div>
+        <div class="card">
+          <h3><i class="ico timer"></i>뽀모도로 공부 타이머</h3>
+          <p>25분 공부 · 5분 휴식 반복</p>
+          <p class="add">알림음 · 오늘 완료 횟수</p>
+          <p class="ex end">예상 난이도 <span class="stars">★★</span></p>
+        </div>
+        <div class="card">
+          <h3><i class="ico kanban"></i>할 일 칸반 보드</h3>
+          <p>할 일 · 하는 중 · 끝 세 칸으로 정리</p>
+          <p class="add">끌어서 옮기기 · 새로고침해도 저장</p>
+          <p class="ex end">예상 난이도 <span class="stars">★★</span></p>
+        </div>
+        <div class="card">
+          <h3><i class="ico gamepad-2"></i>미로 탈출 게임</h3>
+          <p>방향키로 출구까지 이동</p>
+          <p class="add">탈출 시간 기록 · 단계별 미로</p>
+          <p class="ex end">예상 난이도 <span class="stars">★★★</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="../assets/deck.js"></script>
+</body>
+</html>

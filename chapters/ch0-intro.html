@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 0. 들어가며 · 바이브 코딩 특강</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+
+<!-- ===== 챕터 페이지 ===== -->
+<main class="page">
+  <nav class="crumbs"><a href="../index.html">← 강의 홈</a><span>/</span><span>Chapter 0</span></nav>
+
+  <header class="page-head">
+    <span class="eyebrow">Chapter 0</span>
+    <h1>들어가며</h1>
+    <p class="sub">오늘 하루의 흐름과 결과물을 확인하고, AI 코딩 도구가 어떻게 바뀌어 왔는지 살펴본 뒤 오늘 쓸 도구와 실습 환경을 점검합니다.</p>
+    <div class="meta"><span>슬라이드 <b data-slide-count></b>장</span><span>약 <b>20분</b></span></div>
+    <div class="actions"><a class="btn" href="#1">▶ 슬라이드 시작</a></div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-title">슬라이드 <small>카드를 누르면 그 슬라이드부터 · ←/→ 이동 · Esc 목록 · F 전체 화면</small></h2>
+    <div class="slide-grid" data-slide-grid></div>
+  </section>
+
+  <nav class="pager">
+    <a href="../index.html"><span class="dir">← 강의 홈</span><span class="to">전체 챕터 보기</span></a>
+    <a class="next" href="ch1-claude-code.html"><span class="dir">다음 챕터 →</span><span class="to">Chapter 1 · 클로드 코드 이해하기</span></a>
+  </nav>
+</main>
+
+<!-- ===== 슬라이드 ===== -->
+<div class="deck" data-title="Chapter 0">
+
+  <section class="slide cover" data-title="들어가며">
+    <div class="kicker">Chapter 0</div>
+    <h1>들어가며</h1>
+  </section>
+
+  <section class="slide">
+    <h2>강사 소개</h2>
+    <p class="lead">경력 7년 개발자</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card">
+          <h3><i class="ico laptop"></i>경력</h3>
+          <ul class="marks dot">
+            <li>2019 · C#/.NET 데스크톱</li>
+            <li>2023 · 게임 개발</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h3><i class="ico gamepad-2"></i>인디 게임 개발팀</h3>
+          <p>리드 프로그래머</p>
+          <p class="ex">2024년 말 ~ 현재</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico bot"></i>AI 에이전트 개발</h3>
+          <p>IDE 중심의 개발에서<br>에이전트 중심의 개발로</p>
+          <p class="ex">2026년 봄 ~ 현재</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>AI 에이전트 도입 전과 후</h2>
+    <p class="lead">게임을 만들며 직접 겪은 변화</p>
+    <div class="body wide">
+      <div class="flow two">
+        <div class="card red">
+          <h3><i class="ico laptop"></i>도입 전 · IDE 중심</h3>
+          <ul class="marks no">
+            <li>기획이 바뀔 때마다 코드 직접 수정</li>
+            <li>프로토타입 하나에 며칠</li>
+            <li>재현 안 되는 버그는 혼자 로그 뒤지기</li>
+            <li>난감한 레거시 코드 처리</li>
+            <li>혼자 처리할 수 있는 양의 한계</li>
+          </ul>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card green">
+          <h3><i class="ico bot"></i>도입 후 · 에이전트 중심</h3>
+          <ul class="marks ok">
+            <li>기획 변경은 말로 전달, 결과만 확인</li>
+            <li>아이디어를 바로 프로토타입으로</li>
+            <li>로그 분석과 원인 파악도 에이전트가</li>
+            <li>레거시 코드도 계획 세워서 정리</li>
+            <li>작업 범위가 확연히 확장</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout key"><b>코드보다 무엇을 만들지 정하는 데 쓰는 시간이 더 길어짐</b></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>오늘 하루의 흐름</h2>
+    <p class="lead">도구 이해 → 웹앱 제작 → 작업 환경 설계</p>
+    <div class="body wide">
+      <div class="flow">
+        <div class="card accent">
+          <span class="tag accent">Chapter 1</span>
+          <h3>클로드 코드 이해하기</h3>
+          <p>에이전트가 일하는 방식</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card">
+          <span class="tag">Chapter 2</span>
+          <h3>바이브 코딩</h3>
+          <p>나만의 웹앱 만들기</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="card">
+          <span class="tag">Chapter 3</span>
+          <h3>하네스 엔지니어링</h3>
+          <p>내 기준을 프로젝트에 남기고<br>지켜지는지 보며 이어 만들기</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>오늘이 끝나면</h2>
+    <p class="lead">하루 동안 직접 만들고 나누는 세 가지</p>
+    <div class="body">
+      <div class="cols c3">
+        <div class="card">
+          <h3><i class="ico app-window"></i>웹앱 1개</h3>
+          <p>바이브 코딩으로 만든<br>나만의 웹앱</p>
+          <p class="ex">Chapter 2</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico wrench"></i>내 하네스</h3>
+          <p>그 웹앱을 위한 내 기준<br>CLAUDE.md · Skills · Hooks</p>
+          <p class="ex">Chapter 3</p>
+        </div>
+        <div class="card">
+          <h3><i class="ico message-square"></i>발표</h3>
+          <p>내가 만든 앱 소개</p>
+          <p class="ex">Chapter 4</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>AI 코딩 도구의 3단계</h2>
+    <p class="lead">점점 넓어지는 AI의 작업 범위</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card">
+          <span class="tag">1단계 · 2021~</span>
+          <h3><i class="ico text-cursor-input"></i>자동완성</h3>
+          <p>에디터에서 <b>다음 줄</b> 제안</p>
+          <ul class="marks ok pc"><li>흐름이 끊기지 않는 즉석 제안</li></ul>
+          <ul class="marks no pc"><li>여러 파일에 걸친 작업은 어려움</li></ul>
+          <p class="ex end">예: GitHub Copilot</p>
+        </div>
+        <div class="card">
+          <span class="tag">2단계 · 2022~</span>
+          <h3><i class="ico message-square"></i>채팅</h3>
+          <p>질문하면 코드를 <b>답변</b>으로</p>
+          <ul class="marks ok pc"><li>설명과 함께 큰 코드도 한 번에</li></ul>
+          <ul class="marks no pc"><li>내 파일을 못 봄, 실행은 사람 몫</li></ul>
+          <p class="ex end">예: ChatGPT, Claude</p>
+        </div>
+        <div class="card accent">
+          <span class="tag accent">3단계 · 2024~</span>
+          <h3><i class="ico bot"></i>에이전트</h3>
+          <p>파일을 <b>직접</b> 고치고 실행까지</p>
+          <ul class="marks ok pc"><li>여러 파일에 걸친 작업도 끝까지</li></ul>
+          <ul class="marks no pc"><li>직접 바꾸므로 권한 관리 필요</li></ul>
+          <p class="ex end">예: Cursor, Claude Code</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>배워야 할 것은 도구보다 방법론</h2>
+    <p class="lead">이름만 다르고 개념은 같은 세 에이전트</p>
+    <div class="body">
+      <table class="even">
+        <tr><th></th><th>클로드 코드</th><th>Codex CLI</th><th>Antigravity CLI</th></tr>
+        <tr><td>지침 파일</td><td><code>CLAUDE.md</code> · <code>AGENTS.md</code></td><td><code>AGENTS.md</code></td><td><code>AGENTS.md</code> · <code>GEMINI.md</code></td></tr>
+        <tr><td>스킬</td><td><code>.claude/skills/</code></td><td><code>.agents/skills/</code></td><td><code>.agents/skills/</code></td></tr>
+        <tr><td>대화 압축</td><td><code>/compact</code></td><td><code>/compact</code></td><td><code>/compact</code></td></tr>
+      </table>
+      <div class="callout">도구가 바뀌어도 그대로인 것: <b>구체적인 프롬프트 · 검증 · 컨텍스트 관리</b></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>오늘 쓰는 도구</h2>
+    <p class="lead">실습실 PC에 준비된 세 가지</p>
+    <div class="body wide">
+      <div class="cols c3">
+        <div class="card accent">
+          <span class="tag accent">도구 01 · 중심</span>
+          <h3><i class="ico square-terminal"></i>클로드 코드</h3>
+          <p class="vendor">Anthropic</p>
+          <p>요청을 받아 <b>파일을 읽고 고치고 실행</b>까지 처리</p>
+        </div>
+        <div class="card">
+          <span class="tag">도구 02 · 작업 공간</span>
+          <h3><i class="ico code-xml"></i>VS Code</h3>
+          <p class="vendor">Microsoft</p>
+          <p><b>프로젝트 폴더</b>와 <b>터미널</b>을<br>함께 확인</p>
+        </div>
+        <div class="card">
+          <span class="tag">도구 03 · 실행 화면</span>
+          <h3><i class="ico globe"></i>브라우저</h3>
+          <p class="vendor">Chrome · Edge</p>
+          <p>만든 웹앱을 <b>직접 눌러 보며</b><br>결과를 확인</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>실습 환경 점검</h2>
+    <div class="body">
+      <div class="cols split">
+        <ol class="steps">
+          <li><span>VS Code에서 <b>파일 → 폴더 열기</b><br><code>C:\workspace</code></span></li>
+          <li><span>터미널 열기: <kbd>Ctrl</kbd> + <kbd>`</kbd></span></li>
+          <li><span><code>claude --version</code> 입력 후 버전 확인</span></li>
+          <li><span>문제가 있으면 손을 들어 주세요</span></li>
+        </ol>
+        <div class="term">
+          <div class="cap">VS Code 터미널</div>
+          <div><span class="dim">PS C:\workspace&gt;</span> claude --version</div>
+          <div class="dim">2.x.x (Claude Code)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="../assets/deck.js"></script>
+</body>
+</html>

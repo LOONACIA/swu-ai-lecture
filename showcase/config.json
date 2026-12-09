@@ -1,0 +1,16 @@
+{
+  "title": "Claude Code를 이용한 바이브 코딩",
+  "owner": "LOONACIA",
+  "repo": "showcase-data",
+  "kdf": {
+    "name": "PBKDF2-SHA256",
+    "salt": "WSR/eEsbB4fpc4yuJp0VMg==",
+    "iterations": 600000
+  },
+  "secret": {
+    "name": "AES-GCM",
+    "iv": "lhjzVEV2iKXA+8+c",
+    "data": "gGyBiQwRndjc93JiPzKhxAhUPXQcBWM/SKctxnphUHssIOiXdqPUKt09veS4Do8sokHrVJWbKagcIcQEAzf/Lpg0C4lAJ4XwO93f2RborC0+iLshDQLa50VDGCDtg32iKr/x15wL3nGcc5N9lbxz9DUC27lZExRSIWt3kDp1cA=="
+  },
+  "created": "2026-12-08T11:10:53.680Z"
+}

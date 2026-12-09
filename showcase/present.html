@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발표 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="icon.svg">
+<script type="module" src="js/present.js"></script>
+</head>
+<body class="present">
+
+<header class="bar">
+  <div class="bar-title"><span class="eyebrow" id="brand">발표</span><h1>발표 화면</h1></div>
+  <div class="bar-info"><span>올린 사람 <b id="count">0</b>명</span><span id="sync" class="sync"></span></div>
+  <div class="bar-actions">
+    <button id="reset" class="btn ghost" hidden>처음 상태로</button>
+    <button id="fs" class="btn ghost">전체 화면</button>
+  </div>
+</header>
+
+<div id="fatal" class="page" hidden><div class="notice"></div></div>
+
+<section id="lock" class="card lock" hidden>
+  <h2>수업 코드</h2>
+  <form id="lock-form">
+    <input id="lock-code" class="mono upper" autocomplete="off" spellcheck="false" maxlength="16" placeholder="수업 코드">
+    <button class="btn" type="submit">열기</button>
+  </form>
+  <p id="lock-msg"></p>
+</section>
+
+<main id="board" class="board" hidden>
+  <div class="where">
+    <span>올리는 주소 <b id="where-url"></b></span>
+    <span>수업 코드 <b id="where-code">••••••</b> <button id="where-toggle" type="button">보이기</button></span>
+  </div>
+
+  <section id="intro" class="intro" hidden>
+    <p id="intro-text" class="intro-text"></p>
+    <button id="begin" class="btn big" type="button">추첨 시작</button>
+  </section>
+
+  <section id="turn" class="turn" hidden>
+    <div class="slot now">
+      <div class="slot-label">지금 발표</div>
+      <div id="now-name" class="slot-name"></div>
+      <div id="now-title" class="slot-title"></div>
+      <div class="slot-actions">
+        <button id="start" class="btn big" type="button">▶ 발표 시작</button>
+        <button id="later" class="btn ghost" type="button" title="준비가 안 됐으면 남은 사람이 모두 끝난 뒤로">나중에</button>
+      </div>
+    </div>
+    <div class="slot next">
+      <div class="slot-label">다음 순서</div>
+      <div id="next-name" class="slot-name"></div>
+      <div id="next-title" class="slot-title"></div>
+    </div>
+  </section>
+
+  <div class="roster-head"><h2>올린 사람</h2><span id="progress"></span><span class="roster-hint">이름을 누르면 그 앱을 바로 볼 수 있어요</span></div>
+  <ul id="roster" class="roster"></ul>
+  <div id="empty" class="empty" hidden>아직 올린 사람이 없어요.<b id="empty-url"></b></div>
+</main>
+
+<div id="stage" class="stage" hidden>
+  <div class="stage-bar">
+    <span id="st-label" class="stage-pos"></span>
+    <span id="st-name" class="stage-name"></span>
+    <span id="st-timer" class="stage-timer">00:00</span>
+    <span class="stage-gap"></span>
+    <span id="st-next" class="stage-next" hidden></span>
+    <button id="st-reload" type="button" title="앱을 다시 불러와요 (데이터는 그대로)">새로고침</button>
+    <button id="st-tab" type="button" title="이 앱만 새 탭에서 열어요">새 탭</button>
+    <button id="st-fs" type="button">전체 화면</button>
+    <button id="st-later" type="button" title="준비가 안 됐으면 남은 사람이 모두 끝난 뒤로">나중에</button>
+    <button id="st-close" type="button">목록</button>
+    <button id="st-done" type="button" class="primary">발표 끝 ▶</button>
+  </div>
+  <div class="stage-body">
+    <iframe id="frame" title="학생 앱" allow="fullscreen; autoplay; clipboard-read; clipboard-write; camera; microphone; geolocation" allowfullscreen></iframe>
+    <div id="st-cover" class="stage-cover" hidden></div>
+  </div>
+</div>
+
+</body>
+</html>
