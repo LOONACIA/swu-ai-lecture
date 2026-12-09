@@ -212,8 +212,35 @@ function utf8OrNull(bytes) {
   try { return strictUtf8.decode(bytes); } catch { return null; }
 }
 
+// git이 파일 내용으로 매기는 이름(blob SHA-1). 내용이 같으면 이름도 같다.
+async function gitBlobSha(bytes) {
+  const head = enc.encode(`blob ${bytes.length}\0`);
+  const buf = new Uint8Array(head.length + bytes.length);
+  buf.set(head);
+  buf.set(bytes, head.length);
+  const digest = await crypto.subtle.digest('SHA-1', buf);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// 지난번에 올린 파일들의 blob 이름. 읽기 요청만 쓰고, 못 읽으면 빈 목록(전부 새로 보냄)으로 둔다.
+async function previousBlobs(gh, sha) {
+  if (!sha) return new Set();
+  try {
+    const commit = await gh.req('GET', `/git/commits/${sha}`, null, { cache: 'default' });
+    const tree = await gh.req('GET', `/git/trees/${commit.tree.sha}?recursive=1`, null, { cache: 'default' });
+    return new Set(tree.tree.filter((e) => e.type === 'blob').map((e) => e.sha));
+  } catch {
+    return new Set();
+  }
+}
+
 export async function uploadApp(gh, { name, title, entry, files }, onProgress) {
   const id = await appIdFor(name);
+  // 쓰기 요청은 반 전체가 한 토큰으로 시간당 500회를 나눠 쓴다.
+  // 그래서 다시 올릴 때 바뀌지 않은 이진 파일(이미지 등)은 보내지 않고 저장소에 있는 것을 가리킨다.
+  // 텍스트 파일은 원래 트리 요청 하나에 같이 실려 가서 따로 요청이 들지 않는다.
+  const prevSha = await refSha(gh, id);
+  const known = await previousBlobs(gh, prevSha);
   const tree = [];
   let done = 0;
   onProgress?.(0, files.length);
@@ -222,8 +249,11 @@ export async function uploadApp(gh, { name, title, entry, files }, onProgress) {
     if (text !== null) {
       tree.push({ path: f.path, mode: '100644', type: 'blob', content: text });
     } else {
-      const blob = await gh.req('POST', '/git/blobs', { content: toB64(f.bytes), encoding: 'base64' });
-      tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+      let sha = await gitBlobSha(f.bytes);
+      if (!known.has(sha)) {
+        sha = (await gh.req('POST', '/git/blobs', { content: toB64(f.bytes), encoding: 'base64' })).sha;
+      }
+      tree.push({ path: f.path, mode: '100644', type: 'blob', sha });
     }
     onProgress?.(++done, files.length);
   });
@@ -248,7 +278,7 @@ export async function uploadApp(gh, { name, title, entry, files }, onProgress) {
   const ref = `heads/app/${id}`;
   const move = () => gh.req('PATCH', `/git/refs/${ref}`, { sha: commit.sha, force: true });
   const create = () => gh.req('POST', '/git/refs', { ref: `refs/${ref}`, sha: commit.sha });
-  const [first, second] = (await refExists(gh, id)) ? [move, create] : [create, move];
+  const [first, second] = prevSha ? [move, create] : [create, move];
   try {
     await first();
   } catch (err) {
@@ -262,10 +292,6 @@ export async function uploadApp(gh, { name, title, entry, files }, onProgress) {
 async function refSha(gh, id) {
   const refs = await gh.req('GET', `/git/matching-refs/heads/app/${id}`);
   return refs.find((r) => r.ref === `${REF_PREFIX}${id}`)?.object.sha || null;
-}
-
-async function refExists(gh, id) {
-  return (await refSha(gh, id)) !== null;
 }
 
 function parseMeta(message) {
