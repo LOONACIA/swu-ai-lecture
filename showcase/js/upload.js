@@ -220,7 +220,7 @@ function renderSummary() {
 
   els.summary.replaceChildren(...rows);
   els.summary.hidden = false;
-  const ok = !p.problem;
+  const ok = !p.problem && !busy; // 올리는 중에 폴더를 다시 골라도 버튼이 켜지지 않게
   els.preview.disabled = !ok;
   els.submit.disabled = !ok;
 }

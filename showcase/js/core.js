@@ -153,24 +153,34 @@ export class GitHub {
       const text = await res.text();
       let message = text.slice(0, 200);
       try { message = JSON.parse(text).message || message; } catch { /* JSON이 아니면 그대로 */ }
-      const wait = retryDelay(res, message, attempt);
+      const limited = isRateLimited(res, message);
+      const wait = retryDelay(res, limited, attempt);
       if (wait !== null) {
         this.onWait?.(wait);
         await sleep(wait);
         continue;
+      }
+      // 여러 번 기다려도 안 풀린 사용량 제한을 '권한 없음'으로 알리면 강사가 토큰을 의심하게 된다
+      if (limited) {
+        throw new AppError('rate-limit', 'GitHub 사용량이 잠시 꽉 찼어요. 몇 분 뒤 다시 시도해 주세요.', `GitHub ${res.status}: ${message}`, res.status);
       }
       throw githubError(res.status, message);
     }
   }
 }
 
-function retryDelay(res, message, attempt) {
+function isRateLimited(res, message) {
+  if (res.status === 429) return true;
+  if (res.status !== 403) return false;
+  return Number(res.headers.get('retry-after')) > 0 || res.headers.get('x-ratelimit-remaining') === '0' || /rate limit/i.test(message);
+}
+
+function retryDelay(res, limited, attempt) {
   const status = res.status;
   if (status === 403 || status === 429) {
     const retryAfter = Number(res.headers.get('retry-after'));
     const remaining = res.headers.get('x-ratelimit-remaining');
     const reset = Number(res.headers.get('x-ratelimit-reset'));
-    const limited = retryAfter > 0 || remaining === '0' || /rate limit/i.test(message);
     if (!limited || attempt >= 5) return null;
     let wait = 10000 * (attempt + 1);
     if (retryAfter > 0) wait = retryAfter * 1000;

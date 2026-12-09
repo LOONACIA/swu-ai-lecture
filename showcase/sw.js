@@ -23,13 +23,27 @@ function canonical(rel) {
   }).join('/');
 }
 
+// Windows에서는 대소문자가 달라도 파일이 열려서, 학생 PC에서 잘 되던 앱이 Style.css로 style.css를 부르곤 한다.
+// 정확히 맞는 파일이 없을 때만 같은 앱(run/<앱>/<버전>/) 안에서 대소문자를 무시하고 찾는다.
+async function matchIgnoreCase(cache, base, rel, key) {
+  const segs = rel.split('/');
+  if (segs.length < 3) return null;
+  const appRoot = base + segs.slice(0, 2).join('/') + '/';
+  const want = key.toLowerCase();
+  for (const req of await cache.keys()) {
+    if (req.url.startsWith(appRoot) && req.url.toLowerCase() === want) return cache.match(req);
+  }
+  return null;
+}
+
 async function serve(url) {
   const cache = await caches.open(RUN_CACHE);
   const base = scope.origin + RUN_PATH;
   const rel = canonical(url.pathname.slice(RUN_PATH.length));
 
   const isDir = rel === '' || rel.endsWith('/');
-  const hit = await cache.match(base + (isDir ? rel + 'index.html' : rel));
+  const key = base + (isDir ? rel + 'index.html' : rel);
+  const hit = (await cache.match(key)) || (await matchIgnoreCase(cache, base, rel, key));
   if (hit) return hit;
 
   // 폴더 주소에 / 가 빠진 경우: index.html이 있으면 / 를 붙여 다시 보낸다
